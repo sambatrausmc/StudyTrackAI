@@ -1,0 +1,13 @@
+{
+  "name": "studytrack-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A study app for turning notes into practice quizzes.",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}
