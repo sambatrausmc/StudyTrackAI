@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an account | StudyTrack AI</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="welcome">
+      <% if (created) { %>
+        <h1>Account created</h1>
+        <p>Your StudyTrack AI account is ready. Sign-in is coming next.</p>
+      <% } else { %>
+        <h1>Create an account</h1>
+        <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
+
+        <form class="auth-form" method="post" action="/signup">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required
+            value="<%= values.username || '' %>" <% if (errors.username) { %>aria-invalid="true" aria-describedby="username-error"<% } %>>
+          <% if (errors.username) { %><p class="form-error" id="username-error"><%= errors.username %></p><% } %>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required
+            value="<%= values.email || '' %>" <% if (errors.email) { %>aria-invalid="true" aria-describedby="email-error"<% } %>>
+          <% if (errors.email) { %><p class="form-error" id="email-error"><%= errors.email %></p><% } %>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required
+            aria-describedby="<%= errors.password ? 'password-error' : 'password-help' %>" <% if (errors.password) { %>aria-invalid="true"<% } %>>
+          <% if (errors.password) { %>
+            <p class="form-error" id="password-error"><%= errors.password %></p>
+          <% } else { %>
+            <small id="password-help">Use at least 8 characters.</small>
+          <% } %>
+
+          <button class="button" type="submit">Create account</button>
+        </form>
+      <% } %>
+      <a class="back-link" href="/">Back to StudyTrack AI</a>
+    </main>
+  </body>
+</html>

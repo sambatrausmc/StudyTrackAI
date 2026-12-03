@@ -2,7 +2,7 @@
 
 StudyTrack AI is a study app for turning notes into practice quizzes and reviewing missed questions.
 
-The current version runs a Node.js and Express server that renders a welcome page with EJS. Signup and login are the next milestone.
+The app runs a Node.js and Express server with EJS templates. You can create an account with a username, email, and password. Login is the next milestone.
 
 ## Run locally
 
@@ -32,6 +32,7 @@ After the connection check passes, run `npm run db:migrate` to apply any pending
 ## Project structure
 
 - `src/server.js` configures Express and serves the welcome route.
+- `src/signup-router.js` handles the account creation page and form submission.
 - `src/database.js` manages the shared PostgreSQL connection pool.
 - `migrations/` contains versioned database changes.
 - `views/` contains the EJS templates.

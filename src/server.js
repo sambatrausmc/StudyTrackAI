@@ -1,6 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 const { getPool } = require('./database');
+const { createSignupRouter } = require('./signup-router');
 
 const app = express();
 const host = '127.0.0.1';
@@ -14,6 +15,8 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/', (_request, response) => {
   response.render('welcome');
 });
+
+app.use('/signup', createSignupRouter(getPool));
 
 app.get('/health', async (_request, response) => {
   try {
