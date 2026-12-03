@@ -9,4 +9,8 @@ function getSessionSecret(env = process.env) {
   return secret;
 }
 
-module.exports = { getSessionSecret, SESSION_COOKIE_NAME, SESSION_TTL_SECONDS };
+function getSessionCookieOptions(secure) {
+  return { path: '/', httpOnly: true, sameSite: 'lax', secure };
+}
+
+module.exports = { getSessionCookieOptions, getSessionSecret, SESSION_COOKIE_NAME, SESSION_TTL_SECONDS };

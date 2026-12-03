@@ -2,6 +2,7 @@ const { Router, urlencoded } = require('express');
 const { rateLimit } = require('express-rate-limit');
 const { validateLogin } = require('./auth-validation');
 const { startAuthenticatedSession } = require('./authenticated-session');
+const { isSameOrigin } = require('./request-origin');
 const { authenticateUser } = require('./users');
 
 const INVALID_LOGIN = 'Username, email, or password is incorrect.';
@@ -11,15 +12,7 @@ function renderLogin(response, { status = 200, identifier = '', message = '' } =
 }
 
 function requireSameOrigin(request, response, next) {
-  const source = request.get('Origin') || request.get('Referer');
-  try {
-    if (new URL(source).origin === new URL(`${request.protocol}://${request.get('Host')}`).origin) {
-      return next();
-    }
-  } catch {
-    // Missing or malformed source headers do not establish a same-origin form submission.
-  }
-
+  if (isSameOrigin(request)) return next();
   return renderLogin(response, { status: 403, message: 'Open the sign-in page directly and try again.' });
 }
 

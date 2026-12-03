@@ -1,5 +1,5 @@
 const session = require('express-session');
-const { SESSION_COOKIE_NAME, SESSION_TTL_SECONDS } = require('./session-config');
+const { getSessionCookieOptions, SESSION_COOKIE_NAME, SESSION_TTL_SECONDS } = require('./session-config');
 const { createSessionStore } = require('./session-store');
 
 function createSessionMiddleware(getDatabase, { secret, secure }) {
@@ -14,9 +14,7 @@ function createSessionMiddleware(getDatabase, { secret, secure }) {
     resave: false,
     saveUninitialized: false,
     cookie: {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure,
+      ...getSessionCookieOptions(secure),
       maxAge: SESSION_TTL_SECONDS * 1000,
     },
   });
