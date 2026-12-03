@@ -2,7 +2,7 @@
 
 StudyTrack AI is a study app for turning notes into practice quizzes and reviewing missed questions.
 
-The app runs a Node.js and Express server with EJS templates. Create an account and sign in with your username or email to reach your dashboard.
+The app runs a Node.js and Express server with EJS templates. Create an account and sign in with your username or email to open your dashboard. Use **Log out** on the dashboard to end your session and return to the sign-in page.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Open [StudyTrack AI](http://127.0.0.1:3000) in your browser. Use `npm run dev` t
 
 Generate a secret with `node -p "require('node:crypto').randomBytes(32).toString('base64url')"` and put the result in `SESSION_SECRET` in your local `.env`. Use the same secret across server restarts so signed session cookies remain valid.
 
-Sessions expire after eight hours. Production uses HTTPS-only cookies and expects a single trusted reverse proxy.
+Sessions expire after eight hours. Logging out deletes the current session from PostgreSQL and clears the browser cookie. Production uses HTTPS-only cookies and expects a single trusted reverse proxy.
 
 ## Database connection
 
@@ -35,15 +35,16 @@ After the connection check passes, run `npm run db:migrate` to apply any pending
 - `studytrack.sessions` stores server-side session data and expiry times.
 - `studytrack.schema_migrations` records which migration files have been applied.
 
-## Dashboard checks
+## Authentication checks
 
-Run `npm test` for the unit tests. With a development database configured, run `npm run test:dashboard` to verify the login redirect and dashboard access for signed-out, signed-in, and expired sessions. The dashboard check rolls back its test records.
+Run `npm test` for the unit tests. After applying the database migrations, run `npm run test:auth` against the development database to verify signup, sign-in, dashboard access after starting a fresh server instance, logout, and session expiry. The check rolls back its temporary account and session records.
 
 ## Project structure
 
 - `src/server.js` configures Express and serves the welcome route.
 - `src/signup-router.js` handles the account creation page and form submission.
 - `src/login-router.js` handles sign-in and saves the authenticated session.
+- `src/logout-handler.js` ends the authenticated session and clears its cookie.
 - `src/database.js` manages the shared PostgreSQL connection pool.
 - `migrations/` contains versioned database changes.
 - `views/` contains the EJS templates.

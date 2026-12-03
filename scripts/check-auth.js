@@ -3,7 +3,6 @@ const { randomBytes, randomUUID } = require('node:crypto');
 const { once } = require('node:events');
 const { getPool } = require('../src/database');
 const { createApp } = require('../src/server');
-const { createUser } = require('../src/users');
 
 async function expectLoginRedirect(baseUrl, headers) {
   const response = await fetch(`${baseUrl}/dashboard`, { headers, redirect: 'manual' });
@@ -11,6 +10,22 @@ async function expectLoginRedirect(baseUrl, headers) {
   assert.equal(response.headers.get('location'), '/login');
   assert.equal(response.headers.get('cache-control'), 'no-store');
   await response.text();
+}
+
+async function signUp(baseUrl, account) {
+  const response = await fetch(`${baseUrl}/signup`, {
+    method: 'POST',
+    redirect: 'manual',
+    headers: { Origin: baseUrl },
+    body: new URLSearchParams(account),
+  });
+  assert.equal(response.status, 303);
+  assert.equal(response.headers.get('location'), '/signup?created=1');
+  await response.text();
+
+  const confirmation = await fetch(`${baseUrl}/signup?created=1`);
+  assert.equal(confirmation.status, 200);
+  assert.match(await confirmation.text(), /<h1>Account created<\/h1>/);
 }
 
 async function signIn(baseUrl, identifier, password) {
@@ -26,6 +41,15 @@ async function signIn(baseUrl, identifier, password) {
   assert.ok(sessionCookie, 'Successful login should issue a session cookie.');
   await response.text();
   return { Cookie: sessionCookie.split(';')[0] };
+}
+
+async function verifyDashboard(baseUrl, headers, username) {
+  const dashboard = await fetch(`${baseUrl}/dashboard?username=other-user`, { headers });
+  assert.equal(dashboard.status, 200);
+  assert.equal(dashboard.headers.get('cache-control'), 'no-store');
+  const page = await dashboard.text();
+  assert.ok(page.includes(`<strong>${username}</strong>`), 'The dashboard should render the session username.');
+  assert.ok(page.includes('<form method="post" action="/logout">'), 'The dashboard should offer a logout form.');
 }
 
 async function verifyLogout(baseUrl, headers, client, userId) {
@@ -66,43 +90,50 @@ async function verifyLogout(baseUrl, headers, client, userId) {
   await expectLoginRedirect(baseUrl, headers);
 }
 
-async function verifyDashboard(client) {
-  const username = 'dashboard_' + randomUUID().slice(0, 8);
-  const password = randomBytes(24).toString('base64url');
-  const userId = await createUser(client, { username, email: `${username}@example.test`, password });
-  assert.ok(userId, 'Could not create the temporary dashboard test account.');
-
-  const app = createApp({ getDatabase: () => client, sessionSecret: randomBytes(32).toString('base64url') });
+async function withServer(client, sessionSecret, check) {
+  const app = createApp({ getDatabase: () => client, sessionSecret });
   const server = app.listen(0, '127.0.0.1');
+  await once(server, 'listening');
   try {
-    await once(server, 'listening');
-    const baseUrl = `http://127.0.0.1:${server.address().port}`;
+    return await check(`http://127.0.0.1:${server.address().port}`);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+async function verifyAuth(client) {
+  const username = 'auth_' + randomUUID().slice(0, 8);
+  const email = `${username}@example.test`;
+  const password = randomBytes(24).toString('base64url');
+  const sessionSecret = randomBytes(32).toString('base64url');
+
+  const headers = await withServer(client, sessionSecret, async (baseUrl) => {
     await expectLoginRedirect(baseUrl);
+    await signUp(baseUrl, { username, email, password });
+    const loginHeaders = await signIn(baseUrl, username, password);
+    await verifyDashboard(baseUrl, loginHeaders, username);
 
-    const headers = await signIn(baseUrl, username, password);
-
-    const dashboard = await fetch(`${baseUrl}/dashboard?username=other-user`, { headers });
-    assert.equal(dashboard.status, 200);
-    assert.equal(dashboard.headers.get('cache-control'), 'no-store');
-    const page = await dashboard.text();
-    assert.ok(page.includes(`<strong>${username}</strong>`), 'The dashboard should render the session username.');
-    assert.ok(page.includes('<form method="post" action="/logout">'), 'The dashboard should offer a logout form.');
-
-    const home = await fetch(baseUrl, { headers });
+    const home = await fetch(baseUrl, { headers: loginHeaders });
     assert.match(await home.text(), /href="\/dashboard"/);
+    return loginHeaders;
+  });
 
+  const account = await client.query('SELECT id FROM studytrack.users WHERE username = $1', [username]);
+  assert.equal(account.rowCount, 1, 'Signup should persist the new account.');
+  const userId = account.rows[0].id;
+
+  await withServer(client, sessionSecret, async (baseUrl) => {
+    await verifyDashboard(baseUrl, headers, username);
     await verifyLogout(baseUrl, headers, client, userId);
 
-    const nextHeaders = await signIn(baseUrl, username, password);
+    const nextHeaders = await signIn(baseUrl, email, password);
     const expired = await client.query(
       "UPDATE studytrack.sessions SET expire = CURRENT_TIMESTAMP - INTERVAL '1 minute' WHERE sess->>'userId' = $1",
       [userId],
     );
     assert.equal(expired.rowCount, 1);
     await expectLoginRedirect(baseUrl, nextHeaders);
-  } finally {
-    await new Promise((resolve) => server.close(resolve));
-  }
+  });
 }
 
 async function main() {
@@ -111,17 +142,17 @@ async function main() {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await verifyDashboard(client);
+      await verifyAuth(client);
     } finally {
       try { await client.query('ROLLBACK'); } finally { client.release(); }
     }
-    console.log('Dashboard checks passed for signed-out, signed-in, logged-out, and expired sessions. Test data was rolled back.');
+    console.log('Auth checks passed for signup, sign-in, dashboard access across server instances, logout, and session expiry. Test data was rolled back.');
   } finally {
     await pool.end();
   }
 }
 
 main().catch((error) => {
-  console.error('Dashboard check failed.', error.message);
+  console.error('Auth check failed.', error.message);
   process.exitCode = 1;
 });
