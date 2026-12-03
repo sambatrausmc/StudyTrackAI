@@ -21,9 +21,16 @@ Copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL connecti
 
 After starting the server, open [`/health`](http://127.0.0.1:3000/health) to check the database connection. It returns HTTP 200 when PostgreSQL responds and HTTP 503 when the database is unavailable. The welcome page can run while the database is being configured.
 
+After the connection check passes, run `npm run db:migrate` to apply any pending SQL migrations. The first migration prepares the private `studytrack` schema for authentication:
+
+- `studytrack.users` stores unique normalized usernames and emails, password hashes, and account creation times.
+- `studytrack.sessions` stores server-side session data and expiry times.
+- `studytrack.schema_migrations` records which migration files have been applied.
+
 ## Project structure
 
 - `src/server.js` configures Express and serves the welcome route.
 - `src/database.js` manages the shared PostgreSQL connection pool.
+- `migrations/` contains versioned database changes.
 - `views/` contains the EJS templates.
 - `public/` contains the browser styles.
