@@ -52,7 +52,7 @@ function createLoginRouter(getDatabase) {
       if (!user) return renderLogin(response, { status: 401, identifier, message: INVALID_LOGIN });
 
       await startAuthenticatedSession(request, user);
-      return response.redirect(303, '/');
+      return response.redirect(303, '/dashboard');
     } catch (error) {
       console.error('Sign-in failed.', error.code || 'UNKNOWN');
       return renderLogin(response, { status: 503, identifier, message: 'Sign-in is temporarily unavailable. Please try again.' });

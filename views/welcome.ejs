@@ -12,6 +12,7 @@
       <p>Turn your study notes into practice quizzes and review what you missed.</p>
       <% if (username) { %>
         <p>Signed in as <strong><%= username %></strong>.</p>
+        <a class="button" href="/dashboard">Go to dashboard</a>
       <% } else { %>
         <a class="button" href="/login">Sign in</a>
         <a class="back-link" href="/signup">Create account</a>
