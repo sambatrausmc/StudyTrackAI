@@ -1,6 +1,7 @@
 const path = require('node:path');
 const express = require('express');
 const { getPool } = require('./database');
+const { createLoginRouter } = require('./login-router');
 const { getSessionSecret } = require('./session-config');
 const { createSessionMiddleware } = require('./session-middleware');
 const { createSignupRouter } = require('./signup-router');
@@ -27,11 +28,13 @@ app.get('/health', async (_request, response) => {
 
 app.use(createSessionMiddleware(getPool, { secret: getSessionSecret(), secure: production }));
 
-app.get('/', (_request, response) => {
-  response.render('welcome');
+app.get('/', (request, response) => {
+  const username = request.session?.userId ? request.session.username : null;
+  response.set('Cache-Control', 'no-store').render('welcome', { username });
 });
 
 app.use('/signup', createSignupRouter(getPool));
+app.use('/login', createLoginRouter(getPool));
 
 app.listen(port, host, () => {
   console.log(`StudyTrack AI is running at http://${host}:${port}`);

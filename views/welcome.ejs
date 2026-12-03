@@ -10,7 +10,12 @@
     <main class="welcome">
       <h1>StudyTrack AI</h1>
       <p>Turn your study notes into practice quizzes and review what you missed.</p>
-      <a class="button" href="/signup">Create account</a>
+      <% if (username) { %>
+        <p>Signed in as <strong><%= username %></strong>.</p>
+      <% } else { %>
+        <a class="button" href="/login">Sign in</a>
+        <a class="back-link" href="/signup">Create account</a>
+      <% } %>
     </main>
   </body>
 </html>

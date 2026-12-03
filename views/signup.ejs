@@ -10,7 +10,8 @@
     <main class="welcome">
       <% if (created) { %>
         <h1>Account created</h1>
-        <p>Your StudyTrack AI account is ready. Sign-in is coming next.</p>
+        <p>Your StudyTrack AI account is ready.</p>
+        <a class="button" href="/login">Sign in</a>
       <% } else { %>
         <h1>Create an account</h1>
         <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
@@ -37,6 +38,7 @@
 
           <button class="button" type="submit">Create account</button>
         </form>
+        <a class="back-link" href="/login">Already have an account? Sign in</a>
       <% } %>
       <a class="back-link" href="/">Back to StudyTrack AI</a>
     </main>
