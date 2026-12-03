@@ -10,6 +10,9 @@
     <main class="welcome">
       <h1>Dashboard</h1>
       <p>Signed in as <strong><%= username %></strong>.</p>
+      <form method="post" action="/logout">
+        <button class="button" type="submit">Log out</button>
+      </form>
     </main>
   </body>
 </html>
