@@ -15,8 +15,15 @@ npm start
 
 Open [StudyTrack AI](http://127.0.0.1:3000) in your browser. Use `npm run dev` to restart the server automatically when JavaScript changes.
 
+## Database connection
+
+Copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL connection string. For Supabase, use the Session pooler URI from the project's Connect dialog and fill in your database password locally. Keep the completed `.env` private.
+
+After starting the server, open [`/health`](http://127.0.0.1:3000/health) to check the database connection. It returns HTTP 200 when PostgreSQL responds and HTTP 503 when the database is unavailable. The welcome page can run while the database is being configured.
+
 ## Project structure
 
 - `src/server.js` configures Express and serves the welcome route.
+- `src/database.js` manages the shared PostgreSQL connection pool.
 - `views/` contains the EJS templates.
 - `public/` contains the browser styles.
