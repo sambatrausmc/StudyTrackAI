@@ -19,6 +19,8 @@ Open [StudyTrack AI](http://127.0.0.1:3000) in your browser. Use `npm run dev` t
 
 Copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL connection string. For Supabase, use the Session pooler URI from the project's Connect dialog and fill in your database password locally. Keep the completed `.env` private.
 
+The app uses the bundled [Supabase public root certificate](https://supabase.com/docs/guides/platform/ssl-enforcement) to verify the pooler's host over TLS. The certificate is in `certs/`.
+
 After starting the server, open [`/health`](http://127.0.0.1:3000/health) to check the database connection. It returns HTTP 200 when PostgreSQL responds and HTTP 503 when the database is unavailable. The welcome page can run while the database is being configured.
 
 After the connection check passes, run `npm run db:migrate` to apply any pending SQL migrations. The first migration prepares the private `studytrack` schema for authentication:

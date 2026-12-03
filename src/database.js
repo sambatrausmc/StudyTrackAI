@@ -1,3 +1,4 @@
+const path = require('node:path');
 const { Pool } = require('pg');
 
 let pool;
@@ -16,6 +17,9 @@ function getPool() {
   }
 
   url.searchParams.set('sslmode', 'verify-full');
+  if (url.hostname.endsWith('.pooler.supabase.com')) {
+    url.searchParams.set('sslrootcert', path.join(__dirname, '..', 'certs', 'supabase-root-ca.crt'));
+  }
   pool = new Pool({
     connectionString: url.toString(),
     connectionTimeoutMillis: 5000,
