@@ -2,7 +2,7 @@
 
 StudyTrack AI is a study app for turning notes into practice quizzes and reviewing missed questions.
 
-The app runs a Node.js and Express server with EJS templates. You can create an account and sign in with your username or email.
+The app runs a Node.js and Express server with EJS templates. Create an account and sign in with your username or email to reach your dashboard.
 
 ## Run locally
 
@@ -34,6 +34,10 @@ After the connection check passes, run `npm run db:migrate` to apply any pending
 - `studytrack.users` stores unique normalized usernames and emails, password hashes, and account creation times.
 - `studytrack.sessions` stores server-side session data and expiry times.
 - `studytrack.schema_migrations` records which migration files have been applied.
+
+## Dashboard checks
+
+Run `npm test` for the unit tests. With a development database configured, run `npm run test:dashboard` to verify the login redirect and dashboard access for signed-out, signed-in, and expired sessions. The dashboard check rolls back its test records.
 
 ## Project structure
 
