@@ -6,7 +6,7 @@ The app runs a Node.js and Express server with EJS templates. You can create an 
 
 ## Run locally
 
-Install Node.js 24 and npm, then run these commands from the project folder:
+Install Node.js 24 and npm. Copy `.env.example` to `.env` and set `SESSION_SECRET` using the instructions below. Then run these commands from the project folder:
 
 ```sh
 npm ci
@@ -15,9 +15,15 @@ npm start
 
 Open [StudyTrack AI](http://127.0.0.1:3000) in your browser. Use `npm run dev` to restart the server automatically when JavaScript changes.
 
+## Session setup
+
+Generate a secret with `node -p "require('node:crypto').randomBytes(32).toString('base64url')"` and put the result in `SESSION_SECRET` in your local `.env`. Use the same secret across server restarts so signed session cookies remain valid.
+
+Sessions expire after eight hours. Production uses HTTPS-only cookies and expects a single trusted reverse proxy.
+
 ## Database connection
 
-Copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL connection string. For Supabase, use the Session pooler URI from the project's Connect dialog and fill in your database password locally. Keep the completed `.env` private.
+Set `DATABASE_URL` in `.env` to your PostgreSQL connection string. For Supabase, use the Session pooler URI from the project's Connect dialog and fill in your database password locally. Keep the completed `.env` private.
 
 The app uses the bundled [Supabase public root certificate](https://supabase.com/docs/guides/platform/ssl-enforcement) to verify the pooler's host over TLS. The certificate is in `certs/`.
 
