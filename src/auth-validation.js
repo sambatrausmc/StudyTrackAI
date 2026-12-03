@@ -2,10 +2,18 @@ function normalize(value) {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
 }
 
+function readPassword(body) {
+  return typeof body?.password === 'string' ? body.password : '';
+}
+
+function exceedsPasswordLimit(password) {
+  return Buffer.byteLength(password, 'utf8') > 72;
+}
+
 function validateSignup(body) {
   const username = normalize(body?.username);
   const email = normalize(body?.email);
-  const password = typeof body?.password === 'string' ? body.password : '';
+  const password = readPassword(body);
   const errors = {};
 
   if (!/^[a-z0-9_]{3,32}$/.test(username)) {
@@ -20,11 +28,19 @@ function validateSignup(body) {
 
   if (Array.from(password).length < 8 || !password.trim()) {
     errors.password = 'Use at least 8 characters for your password.';
-  } else if (Buffer.byteLength(password, 'utf8') > 72) {
+  } else if (exceedsPasswordLimit(password)) {
     errors.password = 'Use a shorter password. The limit is 72 bytes.';
   }
 
   return { values: { username, email }, password, errors };
 }
 
-module.exports = { validateSignup };
+function validateLogin(body) {
+  const identifier = normalize(body?.identifier);
+  const password = readPassword(body);
+  const valid = Boolean(identifier && identifier.length <= 254 && password.trim() && !exceedsPasswordLimit(password));
+
+  return { identifier, password, valid };
+}
+
+module.exports = { validateSignup, validateLogin };

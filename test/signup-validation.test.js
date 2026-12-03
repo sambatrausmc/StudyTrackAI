@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
-const { validateSignup } = require('../src/signup-validation');
+const { validateSignup } = require('../src/auth-validation');
 
 const validInput = {
   username: '  Student_1  ',

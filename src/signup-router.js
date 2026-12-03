@@ -1,5 +1,5 @@
 const { Router, urlencoded } = require('express');
-const { validateSignup } = require('./signup-validation');
+const { validateSignup } = require('./auth-validation');
 const { createUser } = require('./users');
 
 function renderSignup(response, { status = 200, values = {}, errors = {}, message = '', created = false } = {}) {
