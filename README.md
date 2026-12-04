@@ -8,6 +8,8 @@ Use **Create quiz** to turn pasted notes into 5 or 10 multiple-choice questions 
 
 Choose **Open quiz** to work through questions one at a time. After submitting, see your score, your answers, the correct answers, and explanations. **Retake quiz** creates a separate attempt and preserves the previous score.
 
+Open **History** to revisit saved results, ordered newest first. From a result with mistakes, choose **Practice missed questions** to answer just those questions again and receive feedback in an unscored practice round.
+
 ## Run locally
 
 Install Node.js 24 and npm. Copy `.env.example` to `.env` and set `SESSION_SECRET` using the instructions below. Then run these commands from the project folder:
@@ -51,7 +53,7 @@ Run `npm test` for the unit tests. After applying the database migrations, run `
 
 Run `npm run test:quizzes` to verify quiz creation with both question counts, recovery from errors, and account isolation. It uses controlled AI responses and rolls back its temporary PostgreSQL records. With an OpenAI API key configured, `npm run test:quizzes -- --live` sends sample notes to the live API and validates the returned questions.
 
-Run `npm run test:attempts` to verify taking and scoring saved quizzes, validation, repeat submissions, retakes, and account isolation. The check rolls back its temporary PostgreSQL records.
+Run `npm run test:attempts` to verify taking and scoring saved quizzes, validation, repeat submissions, retakes, history, missed-question practice, and account isolation. The check rolls back its temporary PostgreSQL records.
 
 ## Project structure
 
