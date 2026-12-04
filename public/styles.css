@@ -37,23 +37,62 @@ p {
   line-height: 1.6;
 }
 
-.auth-form {
+.auth-form,
+.quiz-form,
+.quiz-settings > div {
   display: grid;
   gap: 0.65rem;
+}
+
+.auth-form,
+.quiz-form {
   margin-block: 1.25rem;
 }
 
-.auth-form label {
+.auth-form label,
+.quiz-form label {
   margin-top: 0.35rem;
   font-weight: 600;
 }
 
-.auth-form input {
+.auth-form input,
+.quiz-form input,
+.quiz-form textarea,
+.quiz-form select {
+  min-width: 0;
   min-height: 2.75rem;
   padding-inline: 0.75rem;
   border: 1px solid #8ca3ad;
   border-radius: 0.4rem;
   font: inherit;
+}
+
+.quiz-form textarea {
+  padding-block: 0.75rem;
+  resize: vertical;
+}
+
+.quiz-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.65rem 1rem;
+}
+
+.quiz-settings > div {
+  align-content: start;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.quiz-status {
+  font-size: 0.95rem;
+}
+
+.welcome > .back-link + h1 {
+  margin-top: 0.75rem;
 }
 
 .form-error {

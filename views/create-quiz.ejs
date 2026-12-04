@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create quiz | StudyTrack AI</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/create-quiz.js" defer></script>
+  </head>
+  <body>
+    <main class="welcome">
+      <a href="/dashboard" class="back-link">Back to dashboard</a>
+      <h1>Create quiz</h1>
+      <p>Paste your notes to make a multiple-choice practice quiz.</p>
+      <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
+
+      <form class="quiz-form" id="create-quiz" method="post" action="/quizzes">
+        <label for="title">Quiz title</label>
+        <input id="title" name="title" maxlength="<%= options.titleLimit %>" required
+          value="<%= values.title || '' %>" <% if (errors.title) { %>aria-invalid="true" aria-describedby="title-error"<% } %>>
+        <% if (errors.title) { %><p class="form-error" id="title-error"><%= errors.title %></p><% } %>
+
+        <label for="notes">Study notes</label>
+        <textarea id="notes" name="notes" rows="7" maxlength="<%= options.notesLimit %>" required
+          aria-describedby="<%= errors.notes ? 'notes-error' : 'notes-help' %>" <% if (errors.notes) { %>aria-invalid="true"<% } %>>
+<%= values.notes || '' %></textarea>
+        <% if (errors.notes) { %>
+          <p class="form-error" id="notes-error"><%= errors.notes %></p>
+        <% } else { %>
+          <small id="notes-help">Include enough detail for the number of questions you choose.</small>
+        <% } %>
+
+        <div class="quiz-settings">
+          <div>
+            <label for="question-count">Number of questions</label>
+            <select id="question-count" name="questionCount" required
+              <% if (errors.questionCount) { %>aria-invalid="true" aria-describedby="count-error"<% } %>>
+              <% for (const count of options.questionCounts) { %>
+                <option value="<%= count %>" <% if (values.questionCount === count) { %>selected<% } %>><%= count %></option>
+              <% } %>
+            </select>
+            <% if (errors.questionCount) { %><p class="form-error" id="count-error"><%= errors.questionCount %></p><% } %>
+          </div>
+          <div>
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty" required
+              <% if (errors.difficulty) { %>aria-invalid="true" aria-describedby="difficulty-error"<% } %>>
+              <% for (const difficulty of options.difficulties) { %>
+                <option value="<%= difficulty %>" <% if (values.difficulty === difficulty) { %>selected<% } %>><%= difficulty[0].toUpperCase() + difficulty.slice(1) %></option>
+              <% } %>
+            </select>
+            <% if (errors.difficulty) { %><p class="form-error" id="difficulty-error"><%= errors.difficulty %></p><% } %>
+          </div>
+        </div>
+
+        <button class="button" type="submit">Generate quiz</button>
+        <p class="quiz-status" role="status"></p>
+      </form>
+    </main>
+  </body>
+</html>

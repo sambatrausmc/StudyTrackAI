@@ -3,6 +3,7 @@ const express = require('express');
 const { getPool } = require('./database');
 const { createLoginRouter } = require('./login-router');
 const { createLogoutHandler } = require('./logout-handler');
+const { createQuizRouter } = require('./quiz-router');
 const { requireAuth } = require('./require-auth');
 const { getSessionSecret } = require('./session-config');
 const { createSessionMiddleware } = require('./session-middleware');
@@ -40,6 +41,7 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
 
   app.use('/signup', createSignupRouter(getDatabase));
   app.use('/login', createLoginRouter(getDatabase));
+  app.use('/quizzes', createQuizRouter());
   app.post('/logout', createLogoutHandler(production));
 
   return app;
