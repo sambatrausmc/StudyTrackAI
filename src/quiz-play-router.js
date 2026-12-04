@@ -1,8 +1,8 @@
 const { randomUUID } = require('node:crypto');
 const { Router, urlencoded } = require('express');
 const { findAttempt, saveAttempt } = require('./quiz-attempts');
-const { loadMissedQuestions, renderPractice } = require('./quiz-practice');
-const { scoreQuiz } = require('./quiz-scoring');
+const { loadMissedQuestions, renderPractice, submitPractice } = require('./quiz-practice');
+const { reviewAnswers, scoreQuiz } = require('./quiz-scoring');
 const { findQuiz } = require('./quizzes');
 const { isSameOrigin } = require('./request-origin');
 
@@ -28,6 +28,7 @@ function requireAttemptOrigin(request, response, next) {
 
 function createQuizPlayRouter(getDatabase) {
   const router = Router();
+  const parseAnswers = urlencoded({ extended: false, limit: '4kb', parameterLimit: 20 });
 
   router.param('quizId', async (request, response, next, quizId) => {
     if (!UUID_PATTERN.test(quizId)) return response.status(404).send('Quiz not found.');
@@ -59,7 +60,7 @@ function createQuizPlayRouter(getDatabase) {
 
   router.get('/:quizId', (request, response) => renderTakeQuiz(response, request.quiz));
 
-  router.post('/:quizId/attempts', requireAttemptOrigin, urlencoded({ extended: false, limit: '4kb', parameterLimit: 20 }), async (request, response) => {
+  router.post('/:quizId/attempts', requireAttemptOrigin, parseAnswers, async (request, response) => {
     const { quiz } = request;
     const { answers, correctCount } = scoreQuiz(quiz.questions, request.body);
     const attemptId = request.body?.attemptId;
@@ -91,20 +92,10 @@ function createQuizPlayRouter(getDatabase) {
     const { attemptId } = request.params;
     const { id, title, questions } = request.quiz;
     const { answers, correct_count: correctCount, question_count: questionCount } = request.attempt;
-    const review = questions.map(({ prompt, choices, correctIndex, explanation }, index) => {
-      const chosenIndex = answers[index];
-      return {
-        prompt,
-        chosen: choices[chosenIndex],
-        correct: choices[correctIndex],
-        isCorrect: chosenIndex === correctIndex,
-        explanation,
-      };
-    });
     return response.render('quiz-result', {
       id,
       title,
-      review,
+      review: reviewAnswers(questions, answers),
       correctCount,
       questionCount,
       percentage: Math.round(100 * correctCount / questionCount),
@@ -112,7 +103,10 @@ function createQuizPlayRouter(getDatabase) {
     });
   });
 
-  router.get('/:quizId/attempts/:attemptId/practice', loadMissedQuestions, renderPractice);
+  router.route('/:quizId/attempts/:attemptId/practice')
+    .all(loadMissedQuestions)
+    .get((request, response) => renderPractice(request, response))
+    .post(requireAttemptOrigin, parseAnswers, submitPractice);
 
   return router;
 }

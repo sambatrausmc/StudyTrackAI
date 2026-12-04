@@ -16,10 +16,17 @@
         <p>You got every question right on this attempt.</p>
       <% } else { %>
         <p>Unscored practice</p>
-        <form method="post" action="<%= resultPath %>/practice">
-          <%- include('partials/quiz-questions', { questions, answers }) %>
-          <button class="button" type="submit">Check answers</button>
-        </form>
+        <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
+
+        <% if (review) { %>
+          <a class="button" href="<%= resultPath %>/practice">Practice again</a>
+          <%- include('partials/answer-review', { review }) %>
+        <% } else { %>
+          <form method="post" action="<%= resultPath %>/practice">
+            <%- include('partials/quiz-questions', { questions, answers }) %>
+            <button class="button" type="submit">Check answers</button>
+          </form>
+        <% } %>
       <% } %>
     </main>
   </body>

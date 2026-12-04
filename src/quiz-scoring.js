@@ -13,4 +13,17 @@ function scoreQuiz(questions, body) {
   return { answers, correctCount };
 }
 
-module.exports = { scoreQuiz };
+function reviewAnswers(questions, answers) {
+  return questions.map(({ prompt, choices, correctIndex, explanation }, index) => {
+    const chosenIndex = answers[index];
+    return {
+      prompt,
+      chosen: choices[chosenIndex],
+      correct: choices[correctIndex],
+      isCorrect: chosenIndex === correctIndex,
+      explanation,
+    };
+  });
+}
+
+module.exports = { scoreQuiz, reviewAnswers };
