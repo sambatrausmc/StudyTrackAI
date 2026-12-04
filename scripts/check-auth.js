@@ -136,23 +136,28 @@ async function verifyAuth(client) {
   });
 }
 
-async function main() {
+async function withTestDatabase(check) {
   const pool = getPool();
   try {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      await verifyAuth(client);
+      await check(client);
     } finally {
       try { await client.query('ROLLBACK'); } finally { client.release(); }
     }
-    console.log('Auth checks passed for signup, sign-in, dashboard access across server instances, logout, and session expiry. Test data was rolled back.');
   } finally {
     await pool.end();
   }
 }
 
-main().catch((error) => {
-  console.error('Auth check failed.', error.message);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  withTestDatabase(verifyAuth).then(() => {
+    console.log('Auth checks passed for signup, sign-in, dashboard access across server instances, logout, and session expiry. Test data was rolled back.');
+  }).catch((error) => {
+    console.error('Auth check failed.', error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { signIn, signUp, withServer, withTestDatabase };

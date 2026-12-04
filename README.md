@@ -1,8 +1,10 @@
 # StudyTrack AI
 
-StudyTrack AI is a study app for turning notes into practice quizzes and reviewing missed questions.
+StudyTrack AI turns study notes into saved practice quizzes.
 
 The app runs a Node.js and Express server with EJS templates. Create an account and sign in with your username or email to open your dashboard. Use **Log out** on the dashboard to end your session and return to the sign-in page.
+
+Use **Create quiz** to turn pasted notes into 5 or 10 multiple-choice questions at easy, medium, or hard difficulty. Generated quizzes are saved to your account and listed on the dashboard.
 
 ## Run locally
 
@@ -29,15 +31,22 @@ The app uses the bundled [Supabase public root certificate](https://supabase.com
 
 After starting the server, open [`/health`](http://127.0.0.1:3000/health) to check the database connection. It returns HTTP 200 when PostgreSQL responds and HTTP 503 when the database is unavailable. The welcome page can run while the database is being configured.
 
-After the connection check passes, run `npm run db:migrate` to apply any pending SQL migrations. The first migration prepares the private `studytrack` schema for authentication:
+After the connection check passes, run `npm run db:migrate` to apply any pending SQL migrations. The app uses the private `studytrack` schema.
 
 - `studytrack.users` stores unique normalized usernames and emails, password hashes, and account creation times.
 - `studytrack.sessions` stores server-side session data and expiry times.
+- `studytrack.quizzes` stores the owning account, title, study notes, difficulty, question count, generated questions with their answer key, and creation time.
 - `studytrack.schema_migrations` records which migration files have been applied.
 
-## Authentication checks
+## OpenAI setup
+
+Add `OPENAI_API_KEY` to your local `.env` to enable quiz generation. The server uses the [OpenAI Responses API](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses) to request structured quiz data and validates it before saving. The default model is `gpt-5.4-mini`. Set `OPENAI_MODEL` to choose a different model that supports Structured Outputs. Restart the server after updating `.env`.
+
+## Checks
 
 Run `npm test` for the unit tests. After applying the database migrations, run `npm run test:auth` against the development database to verify signup, sign-in, dashboard access after starting a fresh server instance, logout, and session expiry. The check rolls back its temporary account and session records.
+
+Run `npm run test:quizzes` to verify quiz creation with both question counts, recovery from errors, and account isolation. It uses controlled AI responses and rolls back its temporary PostgreSQL records. With an OpenAI API key configured, `npm run test:quizzes -- --live` sends sample notes to the live API and validates the returned questions.
 
 ## Project structure
 
@@ -45,6 +54,8 @@ Run `npm test` for the unit tests. After applying the database migrations, run `
 - `src/signup-router.js` handles the account creation page and form submission.
 - `src/login-router.js` handles sign-in and saves the authenticated session.
 - `src/logout-handler.js` ends the authenticated session and clears its cookie.
+- `src/quiz-router.js` handles the protected quiz form and saves validated quizzes.
+- `src/openai-quiz.js` requests structured quiz data from OpenAI.
 - `src/database.js` manages the shared PostgreSQL connection pool.
 - `migrations/` contains versioned database changes.
 - `views/` contains the EJS templates.

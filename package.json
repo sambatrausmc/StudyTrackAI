@@ -12,7 +12,8 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.js",
     "test": "node --test",
     "test:auth": "node --env-file-if-exists=.env scripts/check-auth.js",
-    "test:dashboard": "npm run test:auth"
+    "test:dashboard": "npm run test:auth",
+    "test:quizzes": "node --env-file-if-exists=.env scripts/check-quizzes.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

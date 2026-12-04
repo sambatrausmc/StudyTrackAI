@@ -12,7 +12,7 @@ function readField(value) {
 function validateQuizInput(body) {
   const values = {
     title: readField(body?.title),
-    notes: readField(body?.notes),
+    notes: readField(body?.notes).replace(/\r\n?/g, '\n'),
     questionCount: readField(body?.questionCount),
     difficulty: readField(body?.difficulty),
   };
