@@ -5,12 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><%= title %> | StudyTrack AI</title>
     <link rel="stylesheet" href="/styles.css">
+    <script src="/take-quiz.js" defer></script>
   </head>
   <body>
     <main class="welcome">
       <a href="/dashboard" class="back-link">Back to dashboard</a>
       <h1 class="quiz-title"><%= title %></h1>
-      <p class="quiz-details"><%= questionCount %> questions · <%= difficulty %></p>
+      <p class="quiz-details"><%= questions.length %> questions · <%= difficulty %></p>
+
+      <form id="take-quiz" method="post" action="/quizzes/<%= id %>/attempts">
+        <p class="quiz-status" role="status" data-progress></p>
+
+        <% for (const [index, question] of questions.entries()) { %>
+          <fieldset class="quiz-question" data-question>
+            <legend tabindex="-1"><%= index + 1 %>. <%= question.prompt %></legend>
+            <div class="quiz-choices">
+              <% for (const [choiceIndex, choice] of question.choices.entries()) { %>
+                <label class="quiz-choice">
+                  <input type="radio" name="answer-<%= index %>" value="<%= choiceIndex %>" required>
+                  <span><%= choice %></span>
+                </label>
+              <% } %>
+            </div>
+          </fieldset>
+        <% } %>
+
+        <div class="quiz-navigation" data-navigation hidden>
+          <div class="quiz-controls" role="group" aria-label="Jump to a question">
+            <% for (const index of questions.keys()) { %>
+              <button class="question-number" type="button" data-jump="<%= index %>"
+                aria-label="Question <%= index + 1 %>"><%= index + 1 %></button>
+            <% } %>
+          </div>
+          <div class="quiz-controls">
+            <button class="button button-secondary" type="button" data-previous>Previous</button>
+            <button class="button button-secondary" type="button" data-next>Next</button>
+          </div>
+        </div>
+
+        <button class="button" type="submit">Submit quiz</button>
+      </form>
     </main>
   </body>
 </html>

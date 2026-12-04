@@ -3,6 +3,16 @@ const { findQuiz } = require('./quizzes');
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+function renderTakeQuiz(response, quiz) {
+  const { id, title, difficulty, questions } = quiz;
+  return response.render('take-quiz', {
+    id,
+    title,
+    difficulty,
+    questions: questions.map(({ prompt, choices }) => ({ prompt, choices })),
+  });
+}
+
 function createQuizPlayRouter(getDatabase) {
   const router = Router();
 
@@ -20,10 +30,7 @@ function createQuizPlayRouter(getDatabase) {
     }
   });
 
-  router.get('/:quizId', (request, response) => {
-    const { title, difficulty, question_count: questionCount } = request.quiz;
-    return response.render('take-quiz', { title, difficulty, questionCount });
-  });
+  router.get('/:quizId', (request, response) => renderTakeQuiz(response, request.quiz));
 
   return router;
 }
