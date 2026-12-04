@@ -87,6 +87,52 @@ p {
   cursor: wait;
 }
 
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button-secondary {
+  background: #e4f5ef;
+  color: #075b51;
+}
+
+.success-message {
+  margin-top: 1rem;
+  color: #075b51;
+}
+
+.saved-quizzes {
+  margin-top: 1.5rem;
+}
+
+.saved-quizzes h2 {
+  margin-block: 0 0.5rem;
+}
+
+.saved-quizzes ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-quizzes li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid #d3e0e4;
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.saved-quizzes li span {
+  color: #48616b;
+  text-transform: capitalize;
+}
+
 .quiz-status {
   font-size: 0.95rem;
 }

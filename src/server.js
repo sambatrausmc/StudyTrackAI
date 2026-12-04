@@ -4,6 +4,7 @@ const { getPool } = require('./database');
 const { createLoginRouter } = require('./login-router');
 const { createLogoutHandler } = require('./logout-handler');
 const { createQuizRouter } = require('./quiz-router');
+const { listQuizzes } = require('./quizzes');
 const { requireAuth } = require('./require-auth');
 const { getSessionSecret } = require('./session-config');
 const { createSessionMiddleware } = require('./session-middleware');
@@ -35,13 +36,22 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
     response.set('Cache-Control', 'no-store').render('welcome', { username });
   });
 
-  app.get('/dashboard', requireAuth, (request, response) => {
-    response.render('dashboard', { username: request.session.username });
+  app.get('/dashboard', requireAuth, async (request, response) => {
+    const { username, userId } = request.session;
+    try {
+      const quizzes = await listQuizzes(getDatabase(), userId);
+      return response.render('dashboard', { username, quizzes, created: request.query.quiz === 'created', message: '' });
+    } catch (error) {
+      console.error('Could not load quizzes.', error.code || 'UNKNOWN');
+      return response.status(503).render('dashboard', {
+        username, quizzes: [], created: false, message: 'Could not load your saved quizzes. Refresh to try again.',
+      });
+    }
   });
 
   app.use('/signup', createSignupRouter(getDatabase));
   app.use('/login', createLoginRouter(getDatabase));
-  app.use('/quizzes', createQuizRouter());
+  app.use('/quizzes', createQuizRouter(getDatabase));
   app.post('/logout', createLogoutHandler(production));
 
   return app;

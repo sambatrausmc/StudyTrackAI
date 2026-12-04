@@ -10,9 +10,31 @@
     <main class="welcome">
       <h1>Dashboard</h1>
       <p>Signed in as <strong><%= username %></strong>.</p>
-      <form method="post" action="/logout">
-        <button class="button" type="submit">Log out</button>
-      </form>
+      <div class="dashboard-actions">
+        <a class="button" href="/quizzes/new">Create quiz</a>
+        <form method="post" action="/logout">
+          <button class="button button-secondary" type="submit">Log out</button>
+        </form>
+      </div>
+
+      <% if (created) { %><p class="success-message" role="status">Quiz saved to your account.</p><% } %>
+      <section class="saved-quizzes" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved quizzes</h2>
+        <% if (message) { %>
+          <p class="form-error" role="alert"><%= message %></p>
+        <% } else if (quizzes.length === 0) { %>
+          <p>Paste your study notes to create your first quiz.</p>
+        <% } else { %>
+          <ul>
+            <% for (const quiz of quizzes) { %>
+              <li>
+                <strong><%= quiz.title %></strong>
+                <span><%= quiz.question_count %> questions · <%= quiz.difficulty %></span>
+              </li>
+            <% } %>
+          </ul>
+        <% } %>
+      </section>
     </main>
   </body>
 </html>
