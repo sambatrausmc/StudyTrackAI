@@ -3,6 +3,7 @@ const { rateLimit } = require('express-rate-limit');
 const { requestQuiz } = require('./openai-quiz');
 const { quizOptions, validateQuizInput } = require('./quiz-input');
 const { parseQuizQuestions } = require('./quiz-output');
+const { createQuizPlayRouter } = require('./quiz-play-router');
 const { saveQuiz } = require('./quizzes');
 const { isSameOrigin } = require('./request-origin');
 const { requireAuth } = require('./require-auth');
@@ -85,6 +86,7 @@ function createQuizRouter(getDatabase) {
       });
     }
   });
+  router.use(createQuizPlayRouter(getDatabase));
   return router;
 }
 

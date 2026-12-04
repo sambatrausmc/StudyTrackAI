@@ -133,6 +133,19 @@ p {
   text-transform: capitalize;
 }
 
+.saved-quizzes li a {
+  width: fit-content;
+  color: #08685f;
+}
+
+.quiz-title {
+  overflow-wrap: anywhere;
+}
+
+.quiz-details {
+  text-transform: capitalize;
+}
+
 .quiz-status {
   font-size: 0.95rem;
 }

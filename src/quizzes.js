@@ -8,7 +8,7 @@ async function saveQuiz(database, { userId, title, notes, difficulty, questionCo
 
 async function listQuizzes(database, userId) {
   const { rows } = await database.query(
-    `SELECT title, difficulty, question_count
+    `SELECT id, title, difficulty, question_count
      FROM studytrack.quizzes
      WHERE user_id = $1
      ORDER BY created_at DESC, id DESC`,
@@ -17,4 +17,14 @@ async function listQuizzes(database, userId) {
   return rows;
 }
 
-module.exports = { saveQuiz, listQuizzes };
+async function findQuiz(database, userId, quizId) {
+  const { rows: [quiz] } = await database.query(
+    `SELECT id, title, difficulty, question_count, questions
+     FROM studytrack.quizzes
+     WHERE id = $1 AND user_id = $2`,
+    [quizId, userId],
+  );
+  return quiz;
+}
+
+module.exports = { saveQuiz, listQuizzes, findQuiz };

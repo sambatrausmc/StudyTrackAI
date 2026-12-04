@@ -30,6 +30,7 @@
               <li>
                 <strong><%= quiz.title %></strong>
                 <span><%= quiz.question_count %> questions · <%= quiz.difficulty %></span>
+                <a href="/quizzes/<%= quiz.id %>" aria-label="Open quiz <%= quiz.title %>">Open quiz</a>
               </li>
             <% } %>
           </ul>
