@@ -6,6 +6,8 @@ The app runs a Node.js and Express server with EJS templates. Create an account 
 
 Use **Create quiz** to turn pasted notes into 5 or 10 multiple-choice questions at easy, medium, or hard difficulty. Generated quizzes are saved to your account and listed on the dashboard.
 
+Choose **Open quiz** to work through questions one at a time. After submitting, see your score, your answers, the correct answers, and explanations. **Retake quiz** creates a separate attempt and preserves the previous score.
+
 ## Run locally
 
 Install Node.js 24 and npm. Copy `.env.example` to `.env` and set `SESSION_SECRET` using the instructions below. Then run these commands from the project folder:
@@ -36,6 +38,7 @@ After the connection check passes, run `npm run db:migrate` to apply any pending
 - `studytrack.users` stores unique normalized usernames and emails, password hashes, and account creation times.
 - `studytrack.sessions` stores server-side session data and expiry times.
 - `studytrack.quizzes` stores the owning account, title, study notes, difficulty, question count, generated questions with their answer key, and creation time.
+- `studytrack.attempts` stores the quiz, attempt ID, chosen answers, question count, score, and completion time. Each quiz and attempt ID can be saved once.
 - `studytrack.schema_migrations` records which migration files have been applied.
 
 ## OpenAI setup
@@ -48,6 +51,8 @@ Run `npm test` for the unit tests. After applying the database migrations, run `
 
 Run `npm run test:quizzes` to verify quiz creation with both question counts, recovery from errors, and account isolation. It uses controlled AI responses and rolls back its temporary PostgreSQL records. With an OpenAI API key configured, `npm run test:quizzes -- --live` sends sample notes to the live API and validates the returned questions.
 
+Run `npm run test:attempts` to verify taking and scoring saved quizzes, validation, repeat submissions, retakes, and account isolation. The check rolls back its temporary PostgreSQL records.
+
 ## Project structure
 
 - `src/server.js` configures Express and serves the welcome route.
@@ -55,6 +60,7 @@ Run `npm run test:quizzes` to verify quiz creation with both question counts, re
 - `src/login-router.js` handles sign-in and saves the authenticated session.
 - `src/logout-handler.js` ends the authenticated session and clears its cookie.
 - `src/quiz-router.js` handles the protected quiz form and saves validated quizzes.
+- `src/quiz-play-router.js` opens owned quizzes, records scored attempts, and shows results.
 - `src/openai-quiz.js` requests structured quiz data from OpenAI.
 - `src/database.js` manages the shared PostgreSQL connection pool.
 - `migrations/` contains versioned database changes.
