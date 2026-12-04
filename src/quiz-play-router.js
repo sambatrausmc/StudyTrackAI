@@ -79,7 +79,25 @@ function createQuizPlayRouter(getDatabase) {
     try {
       const attempt = await findAttempt(getDatabase(), request.session.userId, request.quiz.id, attemptId);
       if (!attempt) return response.status(404).send('Attempt not found.');
-      return response.render('quiz-result', { title: request.quiz.title, attempt });
+      const { id, title, questions } = request.quiz;
+      const review = questions.map(({ prompt, choices, correctIndex, explanation }, index) => {
+        const chosenIndex = attempt.answers[index];
+        return {
+          prompt,
+          chosen: choices[chosenIndex],
+          correct: choices[correctIndex],
+          isCorrect: chosenIndex === correctIndex,
+          explanation,
+        };
+      });
+      return response.render('quiz-result', {
+        id,
+        title,
+        review,
+        correctCount: attempt.correct_count,
+        questionCount: attempt.question_count,
+        percentage: Math.round(100 * attempt.correct_count / attempt.question_count),
+      });
     } catch (error) {
       console.error('Could not load quiz result.', error.code || 'UNKNOWN');
       return response.status(503).send('Could not load this result. Please try again.');

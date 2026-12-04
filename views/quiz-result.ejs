@@ -11,7 +11,30 @@
       <a href="/dashboard" class="back-link">Back to dashboard</a>
       <h1>Quiz results</h1>
       <p class="quiz-title"><%= title %></p>
-      <p><strong><%= attempt.correct_count %> / <%= attempt.question_count %></strong> correct</p>
+      <p class="quiz-score"><strong><%= correctCount %> / <%= questionCount %></strong> correct (<%= percentage %>%)</p>
+      <a class="button" href="/quizzes/<%= id %>">Retake quiz</a>
+
+      <section class="attempt-results" aria-labelledby="review-heading">
+        <h2 id="review-heading">Answer review</h2>
+        <ol>
+          <% for (const answer of review) { %>
+            <li class="answer-review">
+              <h3><%= answer.prompt %></h3>
+              <p class="answer-status <%= answer.isCorrect ? 'answer-correct' : 'answer-incorrect' %>">
+                <%= answer.isCorrect ? 'Correct' : 'Incorrect' %>
+              </p>
+              <dl>
+                <dt>Your answer</dt>
+                <dd><%= answer.chosen %></dd>
+                <dt>Correct answer</dt>
+                <dd><%= answer.correct %></dd>
+                <dt>Explanation</dt>
+                <dd><%= answer.explanation %></dd>
+              </dl>
+            </li>
+          <% } %>
+        </ol>
+      </section>
     </main>
   </body>
 </html>
