@@ -1,6 +1,7 @@
 const { randomUUID } = require('node:crypto');
 const { Router, urlencoded } = require('express');
 const { findAttempt, saveAttempt } = require('./quiz-attempts');
+const { loadMissedQuestions, renderPractice } = require('./quiz-practice');
 const { scoreQuiz } = require('./quiz-scoring');
 const { findQuiz } = require('./quizzes');
 const { isSameOrigin } = require('./request-origin');
@@ -42,6 +43,20 @@ function createQuizPlayRouter(getDatabase) {
     }
   });
 
+  router.param('attemptId', async (request, response, next, attemptId) => {
+    if (!UUID_PATTERN.test(attemptId)) return response.status(404).send('Attempt not found.');
+
+    try {
+      const attempt = await findAttempt(getDatabase(), request.session.userId, request.quiz.id, attemptId);
+      if (!attempt) return response.status(404).send('Attempt not found.');
+      request.attempt = attempt;
+      return next();
+    } catch (error) {
+      console.error('Could not load quiz result.', error.code || 'UNKNOWN');
+      return response.status(503).send('Could not load this result. Please try again.');
+    }
+  });
+
   router.get('/:quizId', (request, response) => renderTakeQuiz(response, request.quiz));
 
   router.post('/:quizId/attempts', requireAttemptOrigin, urlencoded({ extended: false, limit: '4kb', parameterLimit: 20 }), async (request, response) => {
@@ -72,37 +87,32 @@ function createQuizPlayRouter(getDatabase) {
     }
   });
 
-  router.get('/:quizId/attempts/:attemptId', async (request, response) => {
+  router.get('/:quizId/attempts/:attemptId', (request, response) => {
     const { attemptId } = request.params;
-    if (!UUID_PATTERN.test(attemptId)) return response.status(404).send('Attempt not found.');
-
-    try {
-      const attempt = await findAttempt(getDatabase(), request.session.userId, request.quiz.id, attemptId);
-      if (!attempt) return response.status(404).send('Attempt not found.');
-      const { id, title, questions } = request.quiz;
-      const review = questions.map(({ prompt, choices, correctIndex, explanation }, index) => {
-        const chosenIndex = attempt.answers[index];
-        return {
-          prompt,
-          chosen: choices[chosenIndex],
-          correct: choices[correctIndex],
-          isCorrect: chosenIndex === correctIndex,
-          explanation,
-        };
-      });
-      return response.render('quiz-result', {
-        id,
-        title,
-        review,
-        correctCount: attempt.correct_count,
-        questionCount: attempt.question_count,
-        percentage: Math.round(100 * attempt.correct_count / attempt.question_count),
-      });
-    } catch (error) {
-      console.error('Could not load quiz result.', error.code || 'UNKNOWN');
-      return response.status(503).send('Could not load this result. Please try again.');
-    }
+    const { id, title, questions } = request.quiz;
+    const { answers, correct_count: correctCount, question_count: questionCount } = request.attempt;
+    const review = questions.map(({ prompt, choices, correctIndex, explanation }, index) => {
+      const chosenIndex = answers[index];
+      return {
+        prompt,
+        chosen: choices[chosenIndex],
+        correct: choices[correctIndex],
+        isCorrect: chosenIndex === correctIndex,
+        explanation,
+      };
+    });
+    return response.render('quiz-result', {
+      id,
+      title,
+      review,
+      correctCount,
+      questionCount,
+      percentage: Math.round(100 * correctCount / questionCount),
+      practicePath: `/quizzes/${id}/attempts/${attemptId}/practice`,
+    });
   });
+
+  router.get('/:quizId/attempts/:attemptId/practice', loadMissedQuestions, renderPractice);
 
   return router;
 }

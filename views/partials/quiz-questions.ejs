@@ -1,0 +1,14 @@
+<% for (const [index, question] of questions.entries()) { %>
+  <fieldset class="quiz-question" data-question>
+    <legend tabindex="-1"><%= index + 1 %>. <%= question.prompt %></legend>
+    <div class="quiz-choices">
+      <% for (const [choiceIndex, choice] of question.choices.entries()) { %>
+        <label class="quiz-choice">
+          <input type="radio" name="answer-<%= index %>" value="<%= choiceIndex %>" required
+            <% if (answers[index] === choiceIndex) { %>checked<% } %>>
+          <span><%= choice %></span>
+        </label>
+      <% } %>
+    </div>
+  </fieldset>
+<% } %>

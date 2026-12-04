@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Practice missed questions | StudyTrack AI</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="welcome">
+      <a href="<%= resultPath %>" class="back-link">Back to result</a>
+      <h1>Practice missed questions</h1>
+      <p class="quiz-title"><%= title %></p>
+
+      <% if (questions.length === 0) { %>
+        <p>You got every question right on this attempt.</p>
+      <% } else { %>
+        <p>Unscored practice</p>
+        <form method="post" action="<%= resultPath %>/practice">
+          <%- include('partials/quiz-questions', { questions, answers }) %>
+          <button class="button" type="submit">Check answers</button>
+        </form>
+      <% } %>
+    </main>
+  </body>
+</html>

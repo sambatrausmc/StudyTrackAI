@@ -18,20 +18,7 @@
         <input type="hidden" name="attemptId" value="<%= attemptId %>">
         <p class="quiz-status" role="status" data-progress></p>
 
-        <% for (const [index, question] of questions.entries()) { %>
-          <fieldset class="quiz-question" data-question>
-            <legend tabindex="-1"><%= index + 1 %>. <%= question.prompt %></legend>
-            <div class="quiz-choices">
-              <% for (const [choiceIndex, choice] of question.choices.entries()) { %>
-                <label class="quiz-choice">
-                  <input type="radio" name="answer-<%= index %>" value="<%= choiceIndex %>" required
-                    <% if (answers[index] === choiceIndex) { %>checked<% } %>>
-                  <span><%= choice %></span>
-                </label>
-              <% } %>
-            </div>
-          </fieldset>
-        <% } %>
+        <%- include('partials/quiz-questions', { questions, answers }) %>
 
         <div class="quiz-navigation" data-navigation hidden>
           <div class="quiz-controls" role="group" aria-label="Jump to a question">
