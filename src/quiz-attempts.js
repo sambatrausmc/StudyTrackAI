@@ -20,4 +20,17 @@ async function findAttempt(database, userId, quizId, attemptId) {
   return attempt;
 }
 
-module.exports = { saveAttempt, findAttempt };
+async function listAttempts(database, userId) {
+  const { rows } = await database.query(
+    `SELECT attempt.id, attempt.quiz_id, quiz.title, attempt.correct_count,
+            attempt.question_count, attempt.completed_at
+     FROM studytrack.quizzes AS quiz
+     JOIN studytrack.attempts AS attempt ON attempt.quiz_id = quiz.id
+     WHERE quiz.user_id = $1
+     ORDER BY attempt.completed_at DESC, attempt.quiz_id DESC, attempt.id DESC`,
+    [userId],
+  );
+  return rows;
+}
+
+module.exports = { saveAttempt, findAttempt, listAttempts };
