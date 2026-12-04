@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attempt history | StudyTrack AI</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="welcome">
+      <a href="/dashboard" class="back-link">Back to dashboard</a>
+      <h1>Attempt history</h1>
+
+      <% if (message) { %>
+        <p class="form-error" role="alert"><%= message %></p>
+      <% } else if (attempts.length === 0) { %>
+        <p>Complete a quiz to see your results here.</p>
+      <% } else { %>
+        <div class="study-list">
+          <ul>
+            <% for (const attempt of attempts) { %>
+              <li>
+                <strong><%= attempt.title %></strong>
+                <span><%= attempt.correct_count %> / <%= attempt.question_count %> correct</span>
+                <time datetime="<%= attempt.completed_at.toISOString() %>">
+                  <%= attempt.completed_at.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) %> UTC
+                </time>
+                <a href="/quizzes/<%= attempt.quiz_id %>/attempts/<%= attempt.id %>"
+                  aria-label="View result for <%= attempt.title %> on <%= attempt.completed_at.toUTCString() %>">View result</a>
+              </li>
+            <% } %>
+          </ul>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

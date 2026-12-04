@@ -12,13 +12,14 @@
       <p>Signed in as <strong><%= username %></strong>.</p>
       <div class="dashboard-actions">
         <a class="button" href="/quizzes/new">Create quiz</a>
+        <a class="button button-secondary" href="/history">History</a>
         <form method="post" action="/logout">
           <button class="button button-secondary" type="submit">Log out</button>
         </form>
       </div>
 
       <% if (created) { %><p class="success-message" role="status">Quiz saved to your account.</p><% } %>
-      <section class="saved-quizzes" aria-labelledby="saved-heading">
+      <section class="study-list" aria-labelledby="saved-heading">
         <h2 id="saved-heading">Saved quizzes</h2>
         <% if (message) { %>
           <p class="form-error" role="alert"><%= message %></p>
@@ -29,7 +30,7 @@
             <% for (const quiz of quizzes) { %>
               <li>
                 <strong><%= quiz.title %></strong>
-                <span><%= quiz.question_count %> questions · <%= quiz.difficulty %></span>
+                <span class="quiz-details"><%= quiz.question_count %> questions · <%= quiz.difficulty %></span>
                 <a href="/quizzes/<%= quiz.id %>" aria-label="Open quiz <%= quiz.title %>">Open quiz</a>
               </li>
             <% } %>

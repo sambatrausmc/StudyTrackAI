@@ -3,6 +3,7 @@ const express = require('express');
 const { getPool } = require('./database');
 const { createLoginRouter } = require('./login-router');
 const { createLogoutHandler } = require('./logout-handler');
+const { listAttempts } = require('./quiz-attempts');
 const { createQuizRouter } = require('./quiz-router');
 const { listQuizzes } = require('./quizzes');
 const { requireAuth } = require('./require-auth');
@@ -45,6 +46,18 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
       console.error('Could not load quizzes.', error.code || 'UNKNOWN');
       return response.status(503).render('dashboard', {
         username, quizzes: [], created: false, message: 'Could not load your saved quizzes. Refresh to try again.',
+      });
+    }
+  });
+
+  app.get('/history', requireAuth, async (request, response) => {
+    try {
+      const attempts = await listAttempts(getDatabase(), request.session.userId);
+      return response.render('history', { attempts, message: '' });
+    } catch (error) {
+      console.error('Could not load attempt history.', error.code || 'UNKNOWN');
+      return response.status(503).render('history', {
+        attempts: [], message: 'Could not load your attempt history. Refresh to try again.',
       });
     }
   });

@@ -12,7 +12,10 @@
       <h1>Quiz results</h1>
       <p class="quiz-title"><%= title %></p>
       <p class="quiz-score"><strong><%= correctCount %> / <%= questionCount %></strong> correct (<%= percentage %>%)</p>
-      <a class="button" href="/quizzes/<%= id %>">Retake quiz</a>
+      <div class="dashboard-actions">
+        <a class="button" href="/quizzes/<%= id %>">Retake quiz</a>
+        <a class="button button-secondary" href="/history">History</a>
+      </div>
 
       <section class="attempt-results" aria-labelledby="review-heading">
         <h2 id="review-heading">Answer review</h2>
