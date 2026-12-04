@@ -12,8 +12,10 @@
       <a href="/dashboard" class="back-link">Back to dashboard</a>
       <h1 class="quiz-title"><%= title %></h1>
       <p class="quiz-details"><%= questions.length %> questions · <%= difficulty %></p>
+      <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
 
       <form id="take-quiz" method="post" action="/quizzes/<%= id %>/attempts">
+        <input type="hidden" name="attemptId" value="<%= attemptId %>">
         <p class="quiz-status" role="status" data-progress></p>
 
         <% for (const [index, question] of questions.entries()) { %>
@@ -22,7 +24,8 @@
             <div class="quiz-choices">
               <% for (const [choiceIndex, choice] of question.choices.entries()) { %>
                 <label class="quiz-choice">
-                  <input type="radio" name="answer-<%= index %>" value="<%= choiceIndex %>" required>
+                  <input type="radio" name="answer-<%= index %>" value="<%= choiceIndex %>" required
+                    <% if (answers[index] === choiceIndex) { %>checked<% } %>>
                   <span><%= choice %></span>
                 </label>
               <% } %>
