@@ -71,7 +71,7 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
 }
 
 if (require.main === module) {
-  const host = '127.0.0.1';
+  const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1';
   const port = Number(process.env.PORT || 3000);
   createApp().listen(port, host, () => {
     console.log(`StudyTrack AI is running at http://${host}:${port}`);
