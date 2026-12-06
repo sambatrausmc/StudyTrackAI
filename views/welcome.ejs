@@ -5,16 +5,35 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: 'home' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <h1>StudyTrack AI</h1>
-      <p>Turn your study notes into practice quizzes and review what you missed.</p>
-      <% if (username) { %>
-        <p>Signed in as <strong><%= username %></strong>.</p>
-        <a class="button" href="/dashboard">Go to dashboard</a>
-      <% } else { %>
-        <a class="button" href="/login">Sign in</a>
-        <a class="back-link" href="/signup">Create account</a>
-      <% } %>
+    <main class="page-shell landing" id="main-content">
+      <div class="landing-copy">
+        <h1>Turn your notes into practice quizzes.</h1>
+        <p>Paste your study notes, take a quiz, then return to practice the questions you missed.</p>
+        <% if (signedIn) { %>
+          <a class="button" href="/dashboard">Go to dashboard</a>
+        <% } else { %>
+          <a class="button" href="/signup">Create account</a>
+        <% } %>
+      </div>
+
+      <div class="preview-frame">
+        <section class="quiz-preview" aria-labelledby="preview-title">
+          <header class="preview-header">
+            <p>Example quiz</p>
+            <h2 id="preview-title">Water cycle</h2>
+          </header>
+          <div class="preview-body">
+            <h3>What turns water vapor into liquid droplets?</h3>
+            <ul class="preview-choices">
+              <li>Evaporation</li>
+              <li class="preview-correct">Condensation <strong>Correct</strong></li>
+              <li>Precipitation</li>
+              <li>Runoff</li>
+            </ul>
+            <p>Cooling causes water vapor to condense into droplets.</p>
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>

@@ -36,9 +36,8 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
     next();
   });
 
-  app.get('/', (request, response) => {
-    const username = request.session?.userId ? request.session.username : null;
-    response.set('Cache-Control', 'no-store').render('welcome', { username });
+  app.get('/', (_request, response) => {
+    response.set('Cache-Control', 'no-store').render('welcome');
   });
 
   app.get('/dashboard', requireAuth, async (request, response) => {

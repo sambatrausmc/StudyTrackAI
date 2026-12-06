@@ -119,6 +119,108 @@ body {
   padding-inline: 0.75rem;
 }
 
+.landing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  margin-block: clamp(2.25rem, 7vw, 6rem);
+}
+
+.landing h1 {
+  max-width: 14ch;
+  font-size: clamp(2.65rem, 6vw, 4.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.landing-copy p {
+  max-width: 38ch;
+  font-size: 1.125rem;
+}
+
+.landing-copy .button {
+  margin-top: 1.5rem;
+}
+
+.preview-frame {
+  min-width: 0;
+  padding: clamp(0.75rem, 3vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--subtle);
+}
+
+.quiz-preview {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 0.08);
+}
+
+.preview-header,
+.preview-body {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.preview-header {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.preview-header p {
+  color: var(--border);
+  font-size: 0.875rem;
+}
+
+.preview-header h2 {
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+
+.preview-body h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.preview-choices {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-choices li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.preview-choices .preview-correct {
+  border-color: var(--ink);
+  background: var(--subtle);
+}
+
+.preview-correct strong,
+.preview-body p {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 46rem) {
+  .landing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .welcome {
   width: min(100%, 38rem);
   box-sizing: border-box;
