@@ -5,15 +5,13 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: 'dashboard' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <h1>Dashboard</h1>
-      <p>Signed in as <strong><%= username %></strong>.</p>
-      <div class="dashboard-actions">
+    <main class="page-shell" id="main-content">
+      <div class="page-heading">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Signed in as <strong><%= username %></strong>.</p>
+        </div>
         <a class="button" href="/quizzes/new">Create quiz</a>
-        <a class="button button-secondary" href="/history">History</a>
-        <form method="post" action="/logout">
-          <button class="button button-secondary" type="submit">Log out</button>
-        </form>
       </div>
 
       <% if (created) { %><p class="success-message" role="status">Quiz saved to your account.</p><% } %>
@@ -22,14 +20,18 @@
         <% if (message) { %>
           <p class="form-error" role="alert"><%= message %></p>
         <% } else if (quizzes.length === 0) { %>
-          <p>Paste your study notes to create your first quiz.</p>
+          <div class="empty-state">
+            <p>Paste your study notes to create your first quiz.</p>
+          </div>
         <% } else { %>
-          <ul>
+          <ul class="record-list" role="list">
             <% for (const quiz of quizzes) { %>
               <li>
-                <strong><%= quiz.title %></strong>
-                <span class="quiz-details"><%= quiz.question_count %> questions · <%= quiz.difficulty %></span>
-                <a href="/quizzes/<%= quiz.id %>" aria-label="Open quiz <%= quiz.title %>">Open quiz</a>
+                <div class="record-summary">
+                  <strong class="record-title"><%= quiz.title %></strong>
+                  <p class="quiz-details"><%= quiz.question_count %> questions · <%= quiz.difficulty %></p>
+                </div>
+                <a class="button button-secondary" href="/quizzes/<%= quiz.id %>" aria-label="Open quiz <%= quiz.title %>">Open quiz</a>
               </li>
             <% } %>
           </ul>

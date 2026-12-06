@@ -301,6 +301,30 @@ p {
   gap: 0.75rem;
 }
 
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.95rem 2rem;
+}
+
+.page-heading h1 {
+  margin-bottom: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.page-heading .button {
+  margin-top: 0;
+}
+
+.empty-state {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px dashed var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
 .button-secondary {
   --button-bg: var(--surface);
   --button-hover: var(--subtle);
@@ -345,6 +369,47 @@ p {
 .study-list li a {
   width: fit-content;
   color: var(--ink);
+}
+
+.study-list .record-list {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.record-list > li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 0;
+  border-radius: 0;
+}
+
+.record-list > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.record-title {
+  display: inline-block;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.record-summary p {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.record-list .button {
+  margin-top: 0;
+}
+
+@media (max-width: 32rem) {
+  .record-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .quiz-title {
