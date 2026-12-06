@@ -27,12 +27,20 @@ body {
 }
 
 .page-shell {
-  width: min(70rem, calc(100% - 2 * var(--gutter)));
+  width: min(var(--page-width, 70rem), calc(100% - 2 * var(--gutter)));
   margin: clamp(1.75rem, 5vw, 4rem) auto;
 }
 
 .page-shell.welcome {
   width: min(38rem, calc(100% - 2 * var(--gutter)));
+}
+
+.page-compact {
+  --page-width: 29rem;
+}
+
+.page-study {
+  --page-width: 56rem;
 }
 
 .skip-link {
@@ -221,10 +229,9 @@ body {
   }
 }
 
-.welcome {
-  width: min(100%, 38rem);
-  box-sizing: border-box;
-  padding: clamp(1.5rem, 5vw, 3rem);
+.welcome,
+.panel {
+  padding: clamp(1.125rem, 4vw, 2rem);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -245,19 +252,23 @@ p {
 
 .auth-form,
 .quiz-form,
-.quiz-settings > div {
+.quiz-fields {
   display: grid;
-  gap: 0.65rem;
+  gap: 1rem;
 }
 
-.auth-form,
-.quiz-form {
+.auth-form {
   margin-block: 1.25rem;
 }
 
-.auth-form label,
-.quiz-form label {
-  margin-top: 0.35rem;
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.form-field label,
+.quiz-settings legend {
   font-weight: 600;
 }
 
@@ -277,17 +288,84 @@ p {
 
 .quiz-form textarea {
   padding-block: 0.75rem;
+  line-height: 1.5;
   resize: vertical;
+}
+
+.quiz-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 0.37fr);
+  align-items: start;
+  gap: 1.5rem;
 }
 
 .quiz-settings {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: 0.65rem 1rem;
+  min-width: 0;
+  gap: 0.95rem;
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
 }
 
-.quiz-settings > div {
-  align-content: start;
+.quiz-settings legend {
+  padding-inline: 0.25rem;
+}
+
+.form-heading {
+  margin-bottom: 1.25rem;
+}
+
+.form-heading h1 {
+  margin-bottom: 0.35rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.form-actions .button,
+.auth-form .button {
+  margin-top: 0;
+}
+
+.form-field small,
+.account-footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.account-footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.account-footer a {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.form-alert {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--ink);
+  border-radius: 0.4rem;
+  background: var(--subtle);
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+@media (max-width: 43rem) {
+  .quiz-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .button:disabled {

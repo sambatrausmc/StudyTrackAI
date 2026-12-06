@@ -5,40 +5,47 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: 'signup' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <% if (created) { %>
-        <h1>Account created</h1>
-        <p>Your StudyTrack AI account is ready.</p>
-        <a class="button" href="/login">Sign in</a>
-      <% } else { %>
-        <h1>Create an account</h1>
-        <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
+    <main class="page-shell page-compact" id="main-content">
+      <div class="panel">
+        <% if (created) { %>
+          <h1>Account created</h1>
+          <p>Your StudyTrack AI account is ready.</p>
+          <a class="button" href="/login">Sign in</a>
+        <% } else { %>
+          <h1>Create an account</h1>
+          <% if (message) { %><p class="form-error form-alert" role="alert"><%= message %></p><% } %>
 
-        <form class="auth-form" method="post" action="/signup">
-          <label for="username">Username</label>
-          <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required
-            value="<%= values.username || '' %>" <% if (errors.username) { %>aria-invalid="true" aria-describedby="username-error"<% } %>>
-          <% if (errors.username) { %><p class="form-error" id="username-error"><%= errors.username %></p><% } %>
+          <form class="auth-form" method="post" action="/signup">
+            <div class="form-field">
+              <label for="username">Username</label>
+              <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required
+                value="<%= values.username || '' %>" <% if (errors.username) { %>aria-invalid="true" aria-describedby="username-error"<% } %>>
+              <% if (errors.username) { %><p class="form-error" id="username-error"><%= errors.username %></p><% } %>
+            </div>
 
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required
-            value="<%= values.email || '' %>" <% if (errors.email) { %>aria-invalid="true" aria-describedby="email-error"<% } %>>
-          <% if (errors.email) { %><p class="form-error" id="email-error"><%= errors.email %></p><% } %>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required
+                value="<%= values.email || '' %>" <% if (errors.email) { %>aria-invalid="true" aria-describedby="email-error"<% } %>>
+              <% if (errors.email) { %><p class="form-error" id="email-error"><%= errors.email %></p><% } %>
+            </div>
 
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required
-            aria-describedby="<%= errors.password ? 'password-error' : 'password-help' %>" <% if (errors.password) { %>aria-invalid="true"<% } %>>
-          <% if (errors.password) { %>
-            <p class="form-error" id="password-error"><%= errors.password %></p>
-          <% } else { %>
-            <small id="password-help">Use at least 8 characters.</small>
-          <% } %>
+            <div class="form-field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required
+                aria-describedby="<%= errors.password ? 'password-error' : 'password-help' %>" <% if (errors.password) { %>aria-invalid="true"<% } %>>
+              <% if (errors.password) { %>
+                <p class="form-error" id="password-error"><%= errors.password %></p>
+              <% } else { %>
+                <small id="password-help">Use at least 8 characters.</small>
+              <% } %>
+            </div>
 
-          <button class="button" type="submit">Create account</button>
-        </form>
-        <a class="back-link" href="/login">Already have an account? Sign in</a>
-      <% } %>
-      <a class="back-link" href="/">Back to StudyTrack AI</a>
+            <button class="button" type="submit">Create account</button>
+          </form>
+          <p class="account-footer">Already have an account? <a href="/login">Sign in</a></p>
+        <% } %>
+      </div>
     </main>
   </body>
 </html>

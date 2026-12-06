@@ -5,21 +5,27 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: 'login' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <h1>Sign in</h1>
-      <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
+    <main class="page-shell page-compact" id="main-content">
+      <div class="panel">
+        <h1>Sign in</h1>
+        <% if (message) { %><p class="form-error form-alert" role="alert"><%= message %></p><% } %>
 
-      <form class="auth-form" method="post" action="/login">
-        <label for="identifier">Username or email</label>
-        <input id="identifier" name="identifier" autocomplete="username" maxlength="254" value="<%= identifier %>" required>
+        <form class="auth-form" method="post" action="/login">
+          <div class="form-field">
+            <label for="identifier">Username or email</label>
+            <input id="identifier" name="identifier" autocomplete="username" maxlength="254" value="<%= identifier %>" required>
+          </div>
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
 
-        <button class="button" type="submit">Sign in</button>
-      </form>
+          <button class="button" type="submit">Sign in</button>
+        </form>
 
-      <a class="back-link" href="/signup">Create account</a>
+        <p class="account-footer">New to StudyTrack AI? <a href="/signup">Create account</a></p>
+      </div>
     </main>
   </body>
 </html>
