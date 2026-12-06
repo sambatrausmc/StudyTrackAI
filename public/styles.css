@@ -8,6 +8,7 @@
   --subtle: #ebebeb;
   --ink-hover: #343434;
   --radius: 0.75rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
   color-scheme: light;
   font-family: system-ui, sans-serif;
   color: var(--ink);
@@ -23,10 +24,99 @@
 body {
   min-height: 100vh;
   margin: 0;
-  padding: 1.25rem;
-  box-sizing: border-box;
+}
+
+.page-shell {
+  width: min(70rem, calc(100% - 2 * var(--gutter)));
+  margin: clamp(1.75rem, 5vw, 4rem) auto;
+}
+
+.page-shell.welcome {
+  width: min(38rem, calc(100% - 2 * var(--gutter)));
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto auto var(--gutter);
+  padding: 0.75rem;
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+  width: min(70rem, calc(100% - 2 * var(--gutter)));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+  padding-block: 0.75rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.site-mark {
   display: grid;
   place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-link:hover,
+.site-nav [aria-current="page"] {
+  background: var(--subtle);
+}
+
+.site-nav .button {
+  margin-top: 0;
+  padding-inline: 0.75rem;
 }
 
 .welcome {

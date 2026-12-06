@@ -1,13 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>StudyTrack AI</title>
-    <link rel="stylesheet" href="/styles.css">
+    <%- include('partials/page-head', { pageTitle: '' }) %>
   </head>
   <body>
-    <main class="welcome">
+    <%- include('partials/site-header', { currentPage: 'home' }) %>
+    <main class="page-shell welcome" id="main-content">
       <h1>StudyTrack AI</h1>
       <p>Turn your study notes into practice quizzes and review what you missed.</p>
       <% if (username) { %>

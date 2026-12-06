@@ -1,13 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Create an account | StudyTrack AI</title>
-    <link rel="stylesheet" href="/styles.css">
+    <%- include('partials/page-head', { pageTitle: 'Create an account' }) %>
   </head>
   <body>
-    <main class="welcome">
+    <%- include('partials/site-header', { currentPage: 'signup' }) %>
+    <main class="page-shell welcome" id="main-content">
       <% if (created) { %>
         <h1>Account created</h1>
         <p>Your StudyTrack AI account is ready.</p>

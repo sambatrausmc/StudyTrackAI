@@ -1,14 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Create quiz | StudyTrack AI</title>
-    <link rel="stylesheet" href="/styles.css">
+    <%- include('partials/page-head', { pageTitle: 'Create quiz' }) %>
     <script src="/create-quiz.js" defer></script>
   </head>
   <body>
-    <main class="welcome">
+    <%- include('partials/site-header', { currentPage: '' }) %>
+    <main class="page-shell welcome" id="main-content">
       <a href="/dashboard" class="back-link">Back to dashboard</a>
       <h1>Create quiz</h1>
       <p>Paste your notes to make a multiple-choice practice quiz.</p>

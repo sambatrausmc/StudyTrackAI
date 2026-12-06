@@ -31,6 +31,10 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
   });
 
   app.use(createSessionMiddleware(getDatabase, { secret: sessionSecret, secure: production }));
+  app.use((request, response, next) => {
+    response.locals.signedIn = Boolean(request.session?.userId);
+    next();
+  });
 
   app.get('/', (request, response) => {
     const username = request.session?.userId ? request.session.username : null;

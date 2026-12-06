@@ -1,0 +1,21 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/">
+      <span class="site-mark" aria-hidden="true">S</span>
+      <span>StudyTrack AI</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <% if (signedIn) { %>
+        <a class="nav-link"<% if (currentPage === 'dashboard') { %> aria-current="page"<% } %> href="/dashboard">Dashboard</a>
+        <a class="nav-link"<% if (currentPage === 'history') { %> aria-current="page"<% } %> href="/history">History</a>
+        <form method="post" action="/logout">
+          <button class="nav-link" type="submit">Log out</button>
+        </form>
+      <% } else { %>
+        <a class="nav-link"<% if (currentPage === 'login') { %> aria-current="page"<% } %> href="/login">Sign in</a>
+        <a class="button button-secondary"<% if (currentPage === 'signup') { %> aria-current="page"<% } %> href="/signup">Create account</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

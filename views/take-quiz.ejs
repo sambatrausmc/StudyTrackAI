@@ -1,14 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= title %> | StudyTrack AI</title>
-    <link rel="stylesheet" href="/styles.css">
+    <%- include('partials/page-head', { pageTitle: title }) %>
     <script src="/take-quiz.js" defer></script>
   </head>
   <body>
-    <main class="welcome">
+    <%- include('partials/site-header', { currentPage: '' }) %>
+    <main class="page-shell welcome" id="main-content">
       <a href="/dashboard" class="back-link">Back to dashboard</a>
       <h1 class="quiz-title"><%= title %></h1>
       <p class="quiz-details"><%= questions.length %> questions · <%= difficulty %></p>

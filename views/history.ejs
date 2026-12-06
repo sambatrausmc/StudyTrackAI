@@ -1,13 +1,11 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Attempt history | StudyTrack AI</title>
-    <link rel="stylesheet" href="/styles.css">
+    <%- include('partials/page-head', { pageTitle: 'Attempt history' }) %>
   </head>
   <body>
-    <main class="welcome">
+    <%- include('partials/site-header', { currentPage: 'history' }) %>
+    <main class="page-shell welcome" id="main-content">
       <a href="/dashboard" class="back-link">Back to dashboard</a>
       <h1>Attempt history</h1>
 
