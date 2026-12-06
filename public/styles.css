@@ -31,10 +31,6 @@ body {
   margin: clamp(1.75rem, 5vw, 4rem) auto;
 }
 
-.page-shell.welcome {
-  width: min(38rem, calc(100% - 2 * var(--gutter)));
-}
-
 .page-compact {
   --page-width: 29rem;
 }
@@ -229,7 +225,6 @@ body {
   }
 }
 
-.welcome,
 .panel {
   padding: clamp(1.125rem, 4vw, 2rem);
   border: 1px solid var(--border);
@@ -373,23 +368,17 @@ p {
   cursor: not-allowed;
 }
 
-.dashboard-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
 .page-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.95rem 2rem;
+  overflow-wrap: anywhere;
 }
 
 .page-heading h1 {
   margin-bottom: 0.35rem;
-  overflow-wrap: anywhere;
 }
 
 .page-heading .button {
@@ -422,47 +411,23 @@ p {
   margin-block: 0 0.5rem;
 }
 
-.study-list ul {
+.record-list {
   display: grid;
-  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.study-list li {
-  display: grid;
-  gap: 0.25rem;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  overflow-wrap: anywhere;
-}
-
-.study-list li span,
-.study-list li time {
-  color: var(--muted);
-}
-
-.study-list li a {
-  width: fit-content;
-  color: var(--ink);
-}
-
-.study-list .record-list {
-  gap: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
 .record-list > li {
+  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.75rem 1.25rem;
   padding: clamp(1rem, 3vw, 1.5rem);
-  border: 0;
-  border-radius: 0;
+  overflow-wrap: anywhere;
 }
 
 .record-list > li + li {
@@ -482,6 +447,13 @@ p {
 
 .record-list .button {
   margin-top: 0;
+}
+
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.2rem;
 }
 
 @media (max-width: 32rem) {
@@ -598,64 +570,109 @@ p {
   font-weight: 700;
 }
 
-.quiz-score {
-  margin-top: 0.5rem;
-  font-size: 1.25rem;
+.result-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.quiz-score strong {
+  color: var(--ink);
+  font-size: clamp(1.85rem, 5vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
 }
 
 .attempt-results {
   margin-top: 1.5rem;
 }
 
+.attempt-results h2 {
+  margin-bottom: 0.75rem;
+}
+
 .attempt-results ol {
   display: grid;
   gap: 0.75rem;
-  padding-inline-start: 1.5rem;
+  margin: 0;
+  padding-inline-start: 1.4rem;
 }
 
 .answer-review {
-  padding: 0.85rem;
+  padding: clamp(1rem, 3vw, 1.375rem);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 
+.review-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
 .answer-review h3 {
-  margin: 0 0 0.4rem;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
 }
 
 .answer-status {
-  font-size: 0.95rem;
+  width: fit-content;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .answer-correct {
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .answer-incorrect {
-  color: var(--muted);
+  border-color: var(--control-border);
+  background: var(--subtle);
+  color: var(--ink);
 }
 
 .answer-review dl {
-  margin-block: 0.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin-block: 1rem 0;
 }
 
 .answer-review dt {
-  margin-top: 0.5rem;
   font-weight: 600;
 }
 
 .answer-review dd {
-  margin-inline-start: 0;
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.answer-explanation {
+  grid-column: 1 / -1;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 32rem) {
+  .answer-review dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .quiz-status {
   font-size: 0.95rem;
-}
-
-.welcome > .back-link + h1 {
-  margin-top: 0.75rem;
 }
 
 .form-heading > .back-link {

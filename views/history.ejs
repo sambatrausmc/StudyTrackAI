@@ -5,30 +5,35 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: 'history' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <a href="/dashboard" class="back-link">Back to dashboard</a>
-      <h1>Attempt history</h1>
+    <main class="page-shell" id="main-content">
+      <div class="form-heading">
+        <h1>Attempt history</h1>
+      </div>
 
       <% if (message) { %>
-        <p class="form-error" role="alert"><%= message %></p>
+        <p class="form-error form-alert" role="alert"><%= message %></p>
       <% } else if (attempts.length === 0) { %>
-        <p>Complete a quiz to see your results here.</p>
+        <div class="empty-state"><p>Complete a quiz to see your results here.</p></div>
       <% } else { %>
-        <div class="study-list">
-          <ul>
-            <% for (const attempt of attempts) { %>
-              <li>
-                <strong><%= attempt.title %></strong>
-                <span><%= attempt.correct_count %> / <%= attempt.question_count %> correct</span>
-                <time datetime="<%= attempt.completed_at.toISOString() %>">
-                  <%= attempt.completed_at.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) %> UTC
-                </time>
-                <a href="/quizzes/<%= attempt.quiz_id %>/attempts/<%= attempt.id %>"
+        <ul class="record-list" role="list">
+          <% for (const attempt of attempts) { %>
+            <li>
+              <div class="record-summary">
+                <strong class="record-title"><%= attempt.title %></strong>
+                <p>
+                  <time datetime="<%= attempt.completed_at.toISOString() %>">
+                    <%= attempt.completed_at.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) %> UTC
+                  </time>
+                </p>
+              </div>
+              <div class="history-actions">
+                <strong><%= attempt.correct_count %> / <%= attempt.question_count %> correct</strong>
+                <a class="button button-secondary" href="/quizzes/<%= attempt.quiz_id %>/attempts/<%= attempt.id %>"
                   aria-label="View result for <%= attempt.title %> on <%= attempt.completed_at.toUTCString() %>">View result</a>
-              </li>
-            <% } %>
-          </ul>
-        </div>
+              </div>
+            </li>
+          <% } %>
+        </ul>
       <% } %>
     </main>
   </body>

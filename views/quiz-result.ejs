@@ -5,18 +5,21 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: '' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <a href="/dashboard" class="back-link">Back to dashboard</a>
-      <h1>Quiz results</h1>
-      <p class="quiz-title"><%= title %></p>
-      <p class="quiz-score"><strong><%= correctCount %> / <%= questionCount %></strong> correct (<%= percentage %>%)</p>
-      <div class="dashboard-actions">
-        <% if (correctCount < questionCount) { %>
-          <a class="button" href="<%= practicePath %>">Practice missed questions</a>
-        <% } %>
-        <a class="button<%= correctCount < questionCount ? ' button-secondary' : '' %>" href="/quizzes/<%= id %>">Retake quiz</a>
-        <a class="button button-secondary" href="/history">History</a>
+    <main class="page-shell page-study" id="main-content">
+      <div class="form-heading">
+        <h1>Quiz results</h1>
+        <p class="quiz-title"><%= title %></p>
       </div>
+
+      <section class="panel result-summary" aria-label="Attempt score">
+        <p class="quiz-score"><strong><%= correctCount %> / <%= questionCount %></strong> correct (<%= percentage %>%)</p>
+        <div class="form-actions">
+          <% if (correctCount < questionCount) { %>
+            <a class="button" href="<%= practicePath %>">Practice missed questions</a>
+          <% } %>
+          <a class="button<%= correctCount < questionCount ? ' button-secondary' : '' %>" href="/quizzes/<%= id %>">Retake quiz</a>
+        </div>
+      </section>
 
       <%- include('partials/answer-review', { review }) %>
     </main>

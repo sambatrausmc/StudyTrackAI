@@ -3,17 +3,25 @@
   <ol>
     <% for (const answer of review) { %>
       <li class="answer-review">
-        <h3><%= answer.prompt %></h3>
-        <p class="answer-status <%= answer.isCorrect ? 'answer-correct' : 'answer-incorrect' %>">
-          <%= answer.isCorrect ? 'Correct' : 'Incorrect' %>
-        </p>
+        <div class="review-heading">
+          <h3><%= answer.prompt %></h3>
+          <p class="answer-status <%= answer.isCorrect ? 'answer-correct' : 'answer-incorrect' %>">
+            <%= answer.isCorrect ? 'Correct' : 'Incorrect' %>
+          </p>
+        </div>
         <dl>
-          <dt>Your answer</dt>
-          <dd><%= answer.chosen %></dd>
-          <dt>Correct answer</dt>
-          <dd><%= answer.correct %></dd>
-          <dt>Explanation</dt>
-          <dd><%= answer.explanation %></dd>
+          <div>
+            <dt>Your answer</dt>
+            <dd><%= answer.chosen %></dd>
+          </div>
+          <div>
+            <dt>Correct answer</dt>
+            <dd><%= answer.correct %></dd>
+          </div>
+          <div class="answer-explanation">
+            <dt>Explanation</dt>
+            <dd><%= answer.explanation %></dd>
+          </div>
         </dl>
       </li>
     <% } %>
