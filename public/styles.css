@@ -1,8 +1,23 @@
 :root {
+  --page: #f5f5f5;
+  --surface: #fff;
+  --ink: #171717;
+  --muted: #525252;
+  --border: #d4d4d4;
+  --control-border: #737373;
+  --subtle: #ebebeb;
+  --ink-hover: #343434;
+  --radius: 0.75rem;
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #18323c;
-  background: #f3f6f8;
+  color: var(--ink);
+  background: var(--page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
@@ -18,22 +33,21 @@ body {
   width: min(100%, 38rem);
   box-sizing: border-box;
   padding: clamp(1.5rem, 5vw, 3rem);
-  border: 1px solid #d3e0e4;
-  border-top: 0.3rem solid #087f73;
-  border-radius: 0.75rem;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 h1 {
   margin: 0 0 0.75rem;
   font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.045em;
   line-height: 1.15;
 }
 
 p {
   margin: 0;
-  color: #48616b;
-  font-size: 1.125rem;
+  color: var(--muted);
   line-height: 1.6;
 }
 
@@ -62,8 +76,10 @@ p {
   min-width: 0;
   min-height: 2.75rem;
   padding-inline: 0.75rem;
-  border: 1px solid #8ca3ad;
-  border-radius: 0.4rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
 }
 
@@ -83,8 +99,8 @@ p {
 }
 
 .button:disabled {
-  opacity: 0.7;
-  cursor: wait;
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .dashboard-actions {
@@ -94,13 +110,14 @@ p {
 }
 
 .button-secondary {
-  background: #e4f5ef;
-  color: #075b51;
+  --button-bg: var(--surface);
+  --button-hover: var(--subtle);
+  --button-fg: var(--ink);
 }
 
 .success-message {
   margin-top: 1rem;
-  color: #075b51;
+  color: var(--ink);
 }
 
 .study-list {
@@ -123,19 +140,19 @@ p {
   display: grid;
   gap: 0.25rem;
   padding: 0.75rem;
-  border: 1px solid #d3e0e4;
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
   overflow-wrap: anywhere;
 }
 
 .study-list li span,
 .study-list li time {
-  color: #48616b;
+  color: var(--muted);
 }
 
 .study-list li a {
   width: fit-content;
-  color: #08685f;
+  color: var(--ink);
 }
 
 .quiz-title {
@@ -171,20 +188,20 @@ p {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
-  border: 1px solid #d3e0e4;
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
 .quiz-choice input {
   margin: 0;
-  accent-color: #087269;
+  accent-color: var(--ink);
 }
 
 .quiz-choice:has(input:checked),
 .question-number[data-answered="true"] {
-  background: #e4f5ef;
-  border-color: #087269;
+  background: var(--subtle);
+  border-color: var(--ink);
 }
 
 .quiz-navigation {
@@ -200,16 +217,16 @@ p {
 .question-number {
   min-width: 2.75rem;
   min-height: 2.75rem;
-  border: 1px solid #8ca3ad;
+  border: 1px solid var(--control-border);
   border-radius: 0.5rem;
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
 .question-number[aria-current="step"] {
-  outline: 2px solid #087269;
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
   font-weight: 700;
 }
@@ -231,7 +248,7 @@ p {
 
 .answer-review {
   padding: 0.85rem;
-  border: 1px solid #d3e0e4;
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
   overflow-wrap: anywhere;
 }
@@ -246,11 +263,11 @@ p {
 }
 
 .answer-correct {
-  color: #075b51;
+  color: var(--ink);
 }
 
 .answer-incorrect {
-  color: #9b2424;
+  color: var(--muted);
 }
 
 .answer-review dl {
@@ -275,32 +292,40 @@ p {
 }
 
 .form-error {
-  color: #9b2424;
+  color: var(--ink);
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: fit-content;
+  min-height: 2.75rem;
   margin-top: 1rem;
-  padding: 0.75rem 1rem;
-  border: 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--ink);
   border-radius: 0.5rem;
-  background: #087269;
-  color: #fff;
+  background: var(--button-bg, var(--ink));
+  color: var(--button-fg, var(--surface));
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
+.button:hover:not(:disabled) {
+  background: var(--button-hover, var(--ink-hover));
+}
+
 .back-link {
   display: inline-block;
   margin-top: 0.75rem;
-  color: #08685f;
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid #087269;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
