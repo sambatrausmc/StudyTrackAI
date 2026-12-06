@@ -5,6 +5,7 @@ const previousButton = takeQuizForm.querySelector('[data-previous]');
 const nextButton = takeQuizForm.querySelector('[data-next]');
 const submitQuizButton = takeQuizForm.querySelector('button[type="submit"]');
 const progress = takeQuizForm.querySelector('[data-progress]');
+const progressBar = takeQuizForm.querySelector('[data-progress-bar]');
 let current = Math.max(0, questions.findIndex((question) => !question.querySelector('input:checked')));
 
 function updateQuizView() {
@@ -22,6 +23,7 @@ function updateQuizView() {
 
   const summary = `${answered} of ${questions.length} answered`;
   if (progress.textContent !== summary) progress.textContent = summary;
+  progressBar.value = answered;
   previousButton.disabled = current === 0;
   nextButton.disabled = current === questions.length - 1;
   submitQuizButton.disabled = answered !== questions.length;
@@ -47,4 +49,4 @@ window.addEventListener('pageshow', () => {
 });
 
 updateQuizView();
-takeQuizForm.querySelector('[data-navigation]').hidden = false;
+takeQuizForm.querySelectorAll('[data-quiz-enhancement]').forEach((element) => { element.hidden = false; });

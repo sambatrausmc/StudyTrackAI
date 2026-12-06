@@ -6,32 +6,37 @@
   </head>
   <body>
     <%- include('partials/site-header', { currentPage: '' }) %>
-    <main class="page-shell welcome" id="main-content">
-      <a href="/dashboard" class="back-link">Back to dashboard</a>
-      <h1 class="quiz-title"><%= title %></h1>
-      <p class="quiz-details"><%= questions.length %> questions · <%= difficulty %></p>
-      <% if (message) { %><p class="form-error" role="alert"><%= message %></p><% } %>
+    <main class="page-shell page-study" id="main-content">
+      <div class="form-heading">
+        <h1 class="quiz-title"><%= title %></h1>
+        <p class="quiz-details"><%= questions.length %> questions · <%= difficulty %></p>
+      </div>
 
-      <form id="take-quiz" method="post" action="/quizzes/<%= id %>/attempts">
+      <form class="panel study-workspace" id="take-quiz" method="post" action="/quizzes/<%= id %>/attempts">
         <input type="hidden" name="attemptId" value="<%= attemptId %>">
-        <p class="quiz-status" role="status" data-progress></p>
+        <% if (message) { %><p class="form-error form-alert" role="alert"><%= message %></p><% } %>
+        <div class="quiz-progress" data-quiz-enhancement hidden>
+          <p class="quiz-status" role="status" data-progress></p>
+          <progress aria-label="Quiz completion" value="0" max="<%= questions.length %>" data-progress-bar></progress>
+        </div>
 
         <%- include('partials/quiz-questions', { questions, answers }) %>
 
-        <div class="quiz-navigation" data-navigation hidden>
+        <div class="quiz-navigation" data-quiz-enhancement hidden>
           <div class="quiz-controls" role="group" aria-label="Jump to a question">
             <% for (const index of questions.keys()) { %>
               <button class="question-number" type="button" data-jump="<%= index %>"
                 aria-label="Question <%= index + 1 %>"><%= index + 1 %></button>
             <% } %>
           </div>
-          <div class="quiz-controls">
+        </div>
+        <div class="form-actions study-actions">
+          <div class="quiz-controls" data-quiz-enhancement hidden>
             <button class="button button-secondary" type="button" data-previous>Previous</button>
             <button class="button button-secondary" type="button" data-next>Next</button>
           </div>
+          <button class="button" type="submit">Submit quiz</button>
         </div>
-
-        <button class="button" type="submit">Submit quiz</button>
       </form>
     </main>
   </body>
