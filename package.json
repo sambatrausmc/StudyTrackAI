@@ -15,7 +15,8 @@
     "test:auth": "node --env-file-if-exists=.env scripts/check-auth.js",
     "test:dashboard": "npm run test:auth",
     "test:quizzes": "node --env-file-if-exists=.env scripts/check-quizzes.js",
-    "test:attempts": "node --env-file-if-exists=.env scripts/check-attempts.js"
+    "test:attempts": "node --env-file-if-exists=.env scripts/check-attempts.js",
+    "test:security": "node --env-file-if-exists=.env scripts/check-security.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
