@@ -1,5 +1,7 @@
 # StudyTrack AI
 
+**Live app** · [https://studytrackai-nn52.onrender.com/](https://studytrackai-nn52.onrender.com/)
+
 StudyTrack AI turns pasted study notes into saved multiple-choice quizzes. Students can answer at their own pace, compare scores across retakes, and practice the questions they missed on a particular attempt.
 
 ## Features
