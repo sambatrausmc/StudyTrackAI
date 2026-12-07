@@ -1,5 +1,6 @@
 const path = require('node:path');
 const express = require('express');
+const helmet = require('helmet');
 const { getPool } = require('./database');
 const { createLoginRouter } = require('./login-router');
 const { createLogoutHandler } = require('./logout-handler');
@@ -17,6 +18,18 @@ function createApp({ getDatabase = getPool, sessionSecret = getSessionSecret() }
 
   app.disable('x-powered-by');
   if (production) app.set('trust proxy', 1);
+  app.use(helmet({
+    contentSecurityPolicy: {
+      directives: {
+        styleSrc: ["'self'"],
+        frameAncestors: ["'none'"],
+        upgradeInsecureRequests: production ? [] : null,
+      },
+    },
+    referrerPolicy: { policy: 'same-origin' },
+    strictTransportSecurity: production ? { maxAge: 31536000, includeSubDomains: false } : false,
+    xFrameOptions: { action: 'deny' },
+  }));
   app.set('view engine', 'ejs');
   app.set('views', path.join(__dirname, '..', 'views'));
   app.use(express.static(path.join(__dirname, '..', 'public')));
